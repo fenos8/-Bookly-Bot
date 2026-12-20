@@ -10,7 +10,7 @@ This repository is the destination for recovering the original project source fr
 - Recovery method: transfer original files in batches; do not replace them with guessed implementations.
 - Secrets: do not commit API keys, bot tokens, passwords, database URLs, or other credentials. Use an `.env.example` with placeholders instead.
 
-## Files observed in Emergent
+## Complete visible project tree
 
 ### Backend
 
@@ -50,6 +50,10 @@ Other backend files:
 
 ### Frontend
 
+Directories:
+- `frontend/public/`
+- `frontend/src/`
+
 Root-level frontend files:
 - `frontend/.gitignore`
 - `frontend/.oxlintrc.json`
@@ -61,10 +65,6 @@ Root-level frontend files:
 - `frontend/tsconfig.node.json`
 - `frontend/vite.config.ts`
 - `frontend/yarn.lock`
-
-Directories observed:
-- `frontend/public/`
-- `frontend/src/`
 
 Frontend source files confirmed from Emergent activity log:
 - `frontend/src/lib/types.ts`
@@ -79,18 +79,28 @@ Frontend source files confirmed from Emergent activity log:
 - `frontend/src/pages/Dashboard.tsx`
 - `frontend/src/pages/Bookings.tsx`
 
-### Tests and root-level files
+### End-to-end tests
 
-- `tests/`
+Directories:
+- `tests/e2e/`
+- `tests/fixtures/`
+
+Files:
+- `tests/package.json`
+- `tests/playwright.config.ts`
+- `tests/yarn.lock`
+
+### Root-level files
+
 - `.gitignore`
 - `design_guidelines.json`
 - `README.md`
 - `TEMPLATE.md`
 
-## Pending inventory
+## Remaining discovery
 
-The contents of `frontend/src/`, `frontend/public/`, and root `tests/` have not yet been fully enumerated. Additional frontend files may exist beyond those confirmed in the activity log.
+The tree above records all files and folders visible in the user's latest listing. The contents of `frontend/src/`, `frontend/public/`, `tests/e2e/`, and `tests/fixtures/` were not expanded in that listing, so their nested files may still need to be identified.
 
 ## Transfer log
 
-No original source files have been transferred yet. This document records filenames and directories visible in the user's Emergent screenshots and activity log; it does not contain application source code.
+No original application source files have been transferred yet. This document records the visible project tree only; it does not contain application source code.
