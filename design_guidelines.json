@@ -1,0 +1,231 @@
+{
+  "theme": {
+    "default": "dark",
+    "toggleable": true,
+    "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST + ARCHETYPE 5: LUXURY HYBRID (Precision SaaS Command Center with Rich Tactile Contrast)"
+  },
+  "typography": {
+    "font_family_heading": "'Manrope Variable', sans-serif",
+    "font_family_body": "'IBM Plex Sans', sans-serif",
+    "font_family_mono": "'JetBrains Mono Variable', monospace",
+    "google_fonts_or_fontsource": "@fontsource-variable/manrope, @fontsource/ibm-plex-sans, @fontsource-variable/jetbrains-mono (all pre-bundled in template, supports full Cyrillic + Latin glyphs)",
+    "scale_px": {
+      "display": 52,
+      "h1": 40,
+      "h2": 30,
+      "h3": 22,
+      "h4": 18,
+      "body": 16,
+      "caption": 14
+    },
+    "typesetting": {
+      "headings": "font-bold tracking-tight text-foreground",
+      "labels": "text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground",
+      "body": "leading-relaxed text-foreground font-normal"
+    }
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page_dark",
+        "kind": "solid",
+        "bg": "#0B0E14",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#38BDF8",
+          "error": "#F87171",
+          "success": "#34D399",
+          "warning": "#FBBF24"
+        }
+      },
+      {
+        "name": "panel_dark",
+        "kind": "solid",
+        "bg": "#131823",
+        "on_bg": "#F1F5F9",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "border": "#1E293B",
+          "active_tab": "#38BDF8"
+        }
+      },
+      {
+        "name": "sidebar_dark",
+        "kind": "solid",
+        "bg": "#0D111A",
+        "on_bg": "#E2E8F0",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "telegram_chat_dark",
+        "kind": "solid",
+        "bg": "#0E1621",
+        "on_bg": "#EFEFEF",
+        "on_bg_muted": "#7E8C9B",
+        "roles": {
+          "bot_bubble": "#182533",
+          "user_bubble": "#2B5278",
+          "inline_btn_bg": "#1C2A38",
+          "inline_btn_hover": "#263A4D",
+          "inline_btn_text": "#54A9EB"
+        }
+      },
+      {
+        "name": "page_light",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "link": "#0284C7",
+          "error": "#DC2626",
+          "success": "#16A34A",
+          "warning": "#D97706"
+        }
+      },
+      {
+        "name": "panel_light",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569",
+        "roles": {
+          "border": "#E2E8F0"
+        }
+      },
+      {
+        "name": "telegram_chat_light",
+        "kind": "solid",
+        "bg": "#EFEFEF",
+        "on_bg": "#1E293B",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "bot_bubble": "#FFFFFF",
+          "user_bubble": "#EEFFDE",
+          "inline_btn_bg": "#E0E8F0",
+          "inline_btn_hover": "#D1DEEC",
+          "inline_btn_text": "#2481CC"
+        }
+      }
+    ],
+    "accent": "#0284C7",
+    "on_accent": "#FFFFFF",
+    "brand_telegram": "#2481CC",
+    "status_badges": {
+      "pending": { "bg": "#FEF3C7", "text": "#92400E", "dark_bg": "#78350F", "dark_text": "#FDE68A" },
+      "confirmed": { "bg": "#E0F2FE", "text": "#0369A1", "dark_bg": "#075985", "dark_text": "#BAE6FD" },
+      "completed": { "bg": "#DCFCE7", "text": "#15803D", "dark_bg": "#14532D", "dark_text": "#BBF7D0" },
+      "cancelled": { "bg": "#FEE2E2", "text": "#B91C1C", "dark_bg": "#7F1D1D", "dark_text": "#FECACA" }
+    }
+  },
+  "entry_surfaces": {
+    "/": "Hero split landing page with live interactive booking preview and Bookly Bot platform capabilities",
+    "/login": "Branded split login — marketing feature highlight & metrics left, credentials sign-in form right",
+    "/register": "Branded split register — business type selector & onboarding highlights left, business creation form right",
+    "/dashboard": "Command center with summary KPI cards, revenue charts, upcoming bookings stream and Telegram bot quick tester",
+    "/calendar": "Interactive day/week multi-specialist timeline grid with slot inspector sheet and instant booking modal",
+    "/bookings": "Filterable bookings management table with status pipeline tabs, date range picker, and action menus",
+    "/clients": "Client CRM table with total spend, visit history modal, customer notes and direct reminder triggers",
+    "/services": "Service catalog cards/table grouped by category with duration, price, specialist assignments and active toggles",
+    "/staff": "Staff directory with avatars, weekly schedule editor (working hours & breaks) and service specializations",
+    "/reports": "Financial and workload analytics with charts by service/specialist, KPI comparison and CSV export",
+    "/reminders": "Automated notification queue and log (confirmation, 24h, 2h before visit) with retry & preview",
+    "/bot-simulator": "Interactive Telegram Web client simulator testing bot commands (/start, /book, /my_bookings) in realtime",
+    "/settings": "Business configuration (booking flow mode, slots, cancellation window, currency, language, working hours, Telegram bot token)"
+  },
+  "visual_enhancers": {
+    "borders": "1px solid var(--border) with subtle hover glow",
+    "radius": "rounded-xl for cards and modals, rounded-lg for buttons/inputs, rounded-full for badges and avatars",
+    "glassmorphism": "backdrop-blur-md bg-background/80 for sticky topbar and floating status chips",
+    "telegram_simulator": "Faithful Telegram Web look with patterned background, chat bubble tails, timestamp checks, and inline keyboard button layout"
+  },
+  "layouts": {
+    "admin_shell": {
+      "sidebar": "Fixed width 260px (collapsible to 72px icon mode on mobile/tablet), dark slate background with business switcher dropdown, active link highlight with left accent bar",
+      "topbar": "Sticky header with current business badge, branch indicator, language toggle (RU/EN), theme toggle (Light/Dark), notifications popover, and User avatar menu",
+      "main_content": "Max-w-7xl mx-auto p-4 md:p-8 space-y-6"
+    },
+    "calendar_grid": {
+      "mode": "Day or Week view with horizontal specialist columns and vertical 15/30/60m time interval rows (08:00 to 22:00)",
+      "cards": "Color-coded appointment chips displaying Client Name, Service, Time, Status, and price with hover tooltip"
+    },
+    "telegram_bot_simulator_split": {
+      "layout": "2-column layout on desktop: Left panel for Admin controls & Event Log (Bot API incoming/outgoing payloads); Right panel with realistic Telegram phone/desktop frame"
+    }
+  },
+  "image_urls": {
+    "business_hero": [
+      {
+        "url": "https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "landing_hero",
+        "description": "Modern stylish salon and studio interior for booking demonstration"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "landing_gallery",
+        "description": "Premium barbershop and grooming studio"
+      }
+    ],
+    "specialist_avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1607746882042-944635dfe10e?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "staff_avatar",
+        "description": "Elena Volkova - Master Stylist / Top Specialist"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1576533247967-79124db83e48?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "staff_avatar",
+        "description": "Alexey Smirnov - Senior Barber & Groomer"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1581841064838-a470c740e8ee?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "category": "staff_avatar",
+        "description": "Daria Petrova - Cosmetologist / Nail Master"
+      },
+      {
+        "url": "https://images.pexels.com/photos/6749705/pexels-photo-6749705.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "staff_avatar",
+        "description": "Dr. Irina Kozlova - Clinic Specialist"
+      }
+    ]
+  },
+  "component_paths": {
+    "app_shell": "/app/frontend/src/components/layout/AppShell.tsx",
+    "sidebar": "/app/frontend/src/components/layout/Sidebar.tsx",
+    "topbar": "/app/frontend/src/components/layout/Topbar.tsx",
+    "calendar": "/app/frontend/src/components/calendar/CalendarView.tsx",
+    "telegram_simulator": "/app/frontend/src/components/telegram/TelegramSimulator.tsx",
+    "booking_modal": "/app/frontend/src/components/bookings/NewBookingModal.tsx",
+    "stats_card": "/app/frontend/src/components/dashboard/MetricCard.tsx",
+    "revenue_chart": "/app/frontend/src/components/dashboard/RevenueChart.tsx"
+  },
+  "motion": {
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 6 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -6 },
+      "transition": { "duration": 0.18, "ease": "easeOut" }
+    },
+    "chat_bubble_entrance": {
+      "initial": { "opacity": 0, "scale": 0.95, "y": 10 },
+      "animate": { "opacity": 1, "scale": 1, "y": 0 },
+      "transition": { "duration": 0.15 }
+    }
+  },
+  "accessibility": {
+    "min_contrast": "WCAG AA (4.5:1 for body copy, 3:1 for large display headers and active tab borders)",
+    "focus_states": "focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 outline-none",
+    "keyboard_nav": "Full keyboard navigation in Calendar, Dialogs, Selects and Telegram Inline Keyboard simulation with Enter/Space/Arrow keys",
+    "data_testids": "Every button, link, tab, calendar cell, form input, and bot inline button must have a dedicated data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "1. IMPLEMENTATION SCOPE: Build Bookly Bot as a high-end multi-tenant appointment platform with a functional Telegram Bot Chat Simulator inside the admin panel.",
+    "2. BILINGUAL SUPPORT: Full Russian (RU) and English (EN) language switcher across the entire web interface and Telegram Bot simulator strings. Language persists in localStorage.",
+    "3. REALISTIC DEMO BUSINESSES: Seed with 2 distinct businesses (e.g. 'Luxe Barbershop Moscow' and 'Aura Beauty & Spa') with full services, specialists, working schedules, and realistic booking history.",
+    "4. CORE MODULES REQUIRED: (a) Dashboard with Revenue & Booking metrics, (b) Calendar with Day/Week specialist columns, (c) Bookings list with status changes (Confirmed/Completed/Cancelled/No-show), (d) Clients CRM with visit count & total spend, (e) Services CRUD with categories, (f) Staff CRUD with working hours & breaks, (g) Reports with CSV export, (h) Notification log with 24h/2h reminders, (i) Settings for booking rules, currency, slot duration, and bot configuration.",
+    "5. TELEGRAM BOT SIMULATOR: Must have realistic Telegram messenger look, inline keyboards for service selection, specialist selection, available date & time slot picking, phone number input, and booking confirmation with instant sync to the main calendar and booking database.",
+    "6. PREVENT DOUBLE BOOKINGS: Validate slot availability before saving appointments in both Admin modal and Telegram Bot simulator.",
+    "7. DATA-TESTID CONVENTION: Add data-testid to all buttons (e.g. 'btn-new-booking', 'btn-export-csv', 'btn-toggle-theme', 'btn-lang-ru', 'bot-btn-book'), table rows, status badges, and input fields."
+  ]
+}
