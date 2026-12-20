@@ -57,6 +57,7 @@
 ## Known gaps
 
 - No `frontend/yarn.lock` is currently in the repository.
+- `frontend/src/components/ui/calendar.tsx` was in the original 18-component list but is not yet present in the repository (17 of 18 UI components recovered).
 - The `frontend/public/` assets seen in Emergent were not transferred; favicon references may therefore return 404.
 - No Playwright specs are currently present under `tests/e2e/`; the test runner configuration and helper are present.
 - Frontend pages for clients, services, staff, reports, reminders, bot management, and business settings have not been recovered. The authenticated navigation currently shows only implemented dashboard, calendar, and bookings routes.
