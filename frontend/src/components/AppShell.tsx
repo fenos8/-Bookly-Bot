@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
-  BarChart3, BellRing, Bot, CalendarDays, ClipboardList, LayoutDashboard, LogOut, Menu, Scissors, Settings, Users, UserSquare2,
+  CalendarDays, ClipboardList, LayoutDashboard, LogOut, Menu,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -13,17 +13,10 @@ import { endSession } from "@/lib/session";
 import { ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-const NAV: { to: string; key: DictKey; icon: typeof LayoutDashboard; owner?: boolean; section: "work" | "manage" }[] = [
+const NAV: { to: string; key: DictKey; icon: typeof LayoutDashboard; section: "work" }[] = [
   { to: "/app", key: "nav_dashboard", icon: LayoutDashboard, section: "work" },
   { to: "/app/calendar", key: "nav_calendar", icon: CalendarDays, section: "work" },
   { to: "/app/bookings", key: "nav_bookings", icon: ClipboardList, section: "work" },
-  { to: "/app/clients", key: "nav_clients", icon: Users, section: "work" },
-  { to: "/app/bot", key: "nav_bot", icon: Bot, owner: true, section: "work" },
-  { to: "/app/services", key: "nav_services", icon: Scissors, section: "manage" },
-  { to: "/app/staff", key: "nav_staff", icon: UserSquare2, section: "manage" },
-  { to: "/app/reports", key: "nav_reports", icon: BarChart3, owner: true, section: "manage" },
-  { to: "/app/reminders", key: "nav_reminders", icon: BellRing, owner: true, section: "manage" },
-  { to: "/app/settings", key: "nav_settings", icon: Settings, owner: true, section: "manage" },
 ];
 
 export function Logo({ compact }: { compact?: boolean }) {
@@ -37,27 +30,25 @@ export function Logo({ compact }: { compact?: boolean }) {
   );
 }
 
-function SideNav({ isOwner, onNavigate }: { isOwner: boolean; onNavigate?: () => void }) {
+function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useT();
   return (
     <nav className="flex flex-col gap-6">
-      {(["work", "manage"] as const).map((sec) => (
-        <div key={sec} className="flex flex-col gap-0.5">
-          <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            {t(sec === "work" ? "nav_section_work" : "nav_section_manage")}
-          </p>
-          {NAV.filter((n) => n.section === sec && (!n.owner || isOwner)).map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.to === "/app"} onClick={onNavigate} data-testid={`nav-${n.to.split("/").pop()}`}
-              className={({ isActive }) => cn(
-                "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150",
-                isActive ? "bg-sidebar-accent font-semibold text-foreground before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:rounded-full before:bg-primary"
-                  : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground")}>
-              <n.icon className="size-4" />
-              {t(n.key)}
-            </NavLink>
-          ))}
-        </div>
-      ))}
+      <div className="flex flex-col gap-0.5">
+        <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          {t("nav_section_work")}
+        </p>
+        {NAV.map((n) => (
+          <NavLink key={n.to} to={n.to} end={n.to === "/app"} onClick={onNavigate} data-testid={`nav-${n.to.split("/").pop()}`}
+            className={({ isActive }) => cn(
+              "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150",
+              isActive ? "bg-sidebar-accent font-semibold text-foreground before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:rounded-full before:bg-primary"
+                : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground")}>
+            <n.icon className="size-4" />
+            {t(n.key)}
+          </NavLink>
+        ))}
+      </div>
     </nav>
   );
 }
@@ -81,14 +72,13 @@ export default function AppShell() {
       </div>
     );
   const { user, business } = me.data;
-  const isOwner = user.role === "owner";
 
   const userBlock = (
     <div className="flex items-center gap-3 rounded-xl border bg-background/50 p-3">
       <Avatar name={user.name} size={34} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold" data-testid="current-user-name">{user.name}</p>
-        <p className="truncate text-xs text-muted-foreground" data-testid="current-user-role">{t(isOwner ? "role_owner" : "role_staff")}</p>
+        <p className="truncate text-xs text-muted-foreground" data-testid="current-user-role">{t(user.role === "owner" ? "role_owner" : "role_staff")}</p>
       </div>
       <Button variant="ghost" size="icon-sm" onClick={() => endSession("/login")} aria-label={t("sign_out")} data-testid="logout-button">
         <LogOut className="size-4" />
@@ -101,7 +91,7 @@ export default function AppShell() {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] flex-col justify-between border-r bg-sidebar p-4 lg:flex">
         <div className="space-y-8">
           <div className="px-1 pt-1"><Logo /></div>
-          <SideNav isOwner={isOwner} />
+          <SideNav />
         </div>
         {userBlock}
       </aside>
@@ -109,7 +99,7 @@ export default function AppShell() {
         <SheetContent side="left" className="w-[280px] bg-sidebar p-4">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <div className="flex h-full flex-col justify-between gap-6 pt-2">
-            <div className="space-y-8"><Logo /><SideNav isOwner={isOwner} onNavigate={() => setOpen(false)} /></div>
+            <div className="space-y-8"><Logo /><SideNav onNavigate={() => setOpen(false)} /></div>
             {userBlock}
           </div>
         </SheetContent>
@@ -135,12 +125,4 @@ export default function AppShell() {
       </div>
     </div>
   );
-}
-
-export function OwnerOnly({ children }: { children: React.ReactNode }) {
-  const { t } = useT();
-  const me = useMe();
-  if (me.data && me.data.user.role !== "owner")
-    return <p className="rounded-xl border bg-card p-8 text-center text-sm text-muted-foreground" data-testid="owner-only-message">{t("owner_only")}</p>;
-  return <>{children}</>;
 }
