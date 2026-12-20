@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
-  CalendarDays, ClipboardList, LayoutDashboard, LogOut, Menu,
+  Bot, CalendarDays, ClipboardList, LayoutDashboard, LogOut, Menu,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
