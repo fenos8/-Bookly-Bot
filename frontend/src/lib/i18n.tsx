@@ -15,7 +15,7 @@ const en = {
   register_title: "Explore workspace setup", register_sub: "Create a separate demo workspace and explore the onboarding flow.",
   password_hint: "At least 8 characters",
   role_owner: "Owner", role_staff: "Staff",
-  theme: "Theme", light: "Light", dark: "Dark",
+  theme: "Theme", light: "Light", dark: "Dark", menu: "Menu",
   // landing
   hero_title: "A clear workspace for managing appointments", hero_sub: "A full-stack appointment-management demo with a workspace dashboard, specialist calendar, booking workflows and a simulated Telegram conversation.",
   cta_start: "Open demo", cta_demo: "Create workspace",
@@ -105,7 +105,7 @@ const ru: Record<DictKey, string> = {
   register_title: "Изучите создание пространства", register_sub: "Создайте отдельное демо-пространство и познакомьтесь со сценарием регистрации.",
   password_hint: "Минимум 8 символов",
   role_owner: "Владелец", role_staff: "Сотрудник",
-  theme: "Тема", light: "Светлая", dark: "Тёмная",
+  theme: "Тема", light: "Светлая", dark: "Тёмная", menu: "Меню",
   hero_title: "Понятное управление записями клиентов", hero_sub: "Full-stack демо управления записями: рабочая панель, календарь специалистов, сценарии бронирования и симулятор Telegram-диалога.",
   cta_start: "Открыть демо", cta_demo: "Создать пространство",
   feat_bot: "Симулятор записи", feat_bot_d: "Демонстрация диалога в стиле Telegram: услуга → специалист → время.",
