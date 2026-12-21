@@ -100,7 +100,7 @@ export function NewBookingDialog({ open, onOpenChange, defaults }: {
         <div className="grid gap-4">
           <div className="flex gap-1 rounded-lg bg-muted p-1 text-sm">
             {(["existing", "new"] as const).map((m) => (
-              <button key={m} type="button" onClick={() => setMode(m)} data-testid={`client-mode-${m}`}
+              <button key={m} type="button" onClick={() => setMode(m)} aria-pressed={mode === m} data-testid={`client-mode-${m}`}
                 className={cn("flex-1 rounded-md py-1.5 transition-colors duration-150", mode === m ? "bg-background font-semibold shadow-sm" : "text-muted-foreground")}>
                 {t(m === "existing" ? "choose_client" : "new_client")}
               </button>
@@ -108,16 +108,16 @@ export function NewBookingDialog({ open, onOpenChange, defaults }: {
           </div>
           {mode === "existing" ? (
             <div className="grid gap-2 sm:grid-cols-2">
-              <Input placeholder={t("search")} value={clientQ} onChange={(e) => setClientQ(e.target.value)} data-testid="booking-client-search" />
-              <select className={nativeSelect} value={form.client_id} onChange={(e) => set("client_id", e.target.value)} data-testid="booking-client-select">
+              <Input aria-label={t("search")} placeholder={t("search")} value={clientQ} onChange={(e) => setClientQ(e.target.value)} data-testid="booking-client-search" />
+              <select aria-label={t("client")} className={nativeSelect} value={form.client_id} onChange={(e) => set("client_id", e.target.value)} data-testid="booking-client-select">
                 <option value="">— {t("client")} —</option>
                 {filteredClients.map((c) => <option key={c.id} value={c.id}>{c.name} · {c.phone}</option>)}
               </select>
             </div>
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
-              <Input placeholder={t("client_name")} value={form.client_name} onChange={(e) => set("client_name", e.target.value)} data-testid="booking-client-name-input" />
-              <Input placeholder={t("phone")} value={form.client_phone} onChange={(e) => set("client_phone", e.target.value)} data-testid="booking-client-phone-input" />
+              <Input aria-label={t("client_name")} placeholder={t("client_name")} value={form.client_name} onChange={(e) => set("client_name", e.target.value)} data-testid="booking-client-name-input" />
+              <Input aria-label={t("phone")} placeholder={t("phone")} value={form.client_phone} onChange={(e) => set("client_phone", e.target.value)} data-testid="booking-client-phone-input" />
             </div>
           )}
           <div className="grid gap-3 sm:grid-cols-2">
