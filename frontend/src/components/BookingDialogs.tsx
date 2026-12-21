@@ -59,7 +59,7 @@ export function NewBookingDialog({ open, onOpenChange, defaults }: {
   const [mode, setMode] = useState<"existing" | "new">("existing");
   const [clientQ, setClientQ] = useState("");
   const [form, setForm] = useState({ client_id: "", client_name: "", client_phone: "", service_id: "", staff_id: "", date: today, start_time: "", notes: "" });
-  const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v, ...(k !== "start_time" && k !== "notes" && k !== "client_id" && k !== "client_name" && k !== "client_phone" && k !== "service_id" ? { start_time: "" } : {}) }));
+  const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v, ...(k !== "start_time" && k !== "notes" && k !== "client_id" && k !== "client_name" && k !== "client_phone" ? { start_time: "" } : {}) }));
 
   useEffect(() => {
     if (open) {
