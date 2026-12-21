@@ -171,7 +171,7 @@ npm run lint
 
 When presenting the project, use a short walkthrough:
 1. Start on the landing page to explain the product and its audience.
-2. Run the optional seed script, then use the one-click demo sign-in for `owner@luxe.demo` (or `owner@aura.demo`). Open the dashboard to show populated analytics.
+2. If the demo accounts are missing, seed a disposable local database; otherwise skip seeding. Use the one-click sign-in for `owner@luxe.demo` (or `owner@aura.demo`) and open the dashboard to show populated analytics.
 3. Open the calendar to show how bookings are organized by specialist.
 4. Explain the React / TypeScript frontend, FastAPI API, session authentication, and MongoDB data model.
 5. Create a booking or open an existing one from the bookings page to demonstrate the main workflow.
