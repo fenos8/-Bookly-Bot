@@ -72,7 +72,7 @@ export default function Calendar() {
       <PageHeader title={t("nav_calendar")} sub={t("cal_sub")}>
         <div className="flex rounded-lg border p-0.5 text-sm">
           {(["day", "week"] as const).map((v) => (
-            <button key={v} onClick={() => setView(v)} data-testid={`cal-view-${v}`} className={cn("rounded-md px-3 py-1 transition-colors duration-150", view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(v)}</button>
+            <button key={v} onClick={() => setView(v)} aria-pressed={view === v} data-testid={`cal-view-${v}`} className={cn("rounded-md px-3 py-1 transition-colors duration-150", view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>{t(v)}</button>
           ))}
         </div>
         <Button onClick={() => setNb({ date })} data-testid="cal-new-booking-button"><Plus className="size-4" />{t("new_booking")}</Button>
