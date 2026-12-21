@@ -64,7 +64,7 @@ export default function Login() {
         <p className="mb-3 mt-1 text-xs text-muted-foreground">{t("demo_account_hint")}</p>
         <div className="space-y-1.5">
           {DEMO.map((d) => (
-            <button key={d.email} type="button" onClick={() => setEmail(d.email)} data-testid={`demo-fill-${d.email.split("@")[0]}-${d.email.split("@")[1].split(".")[0]}`}
+            <button key={d.email} type="button" onClick={() => setEmail(d.email)} aria-pressed={email === d.email} data-testid={`demo-fill-${d.email.split("@")[0]}-${d.email.split("@")[1].split(".")[0]}`}
               className="flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-sm transition-colors duration-150 hover:border-primary/60 hover:bg-accent">
               <span className="font-medium">{d.label}</span><span className="text-xs text-muted-foreground">{d.email}</span>
             </button>
