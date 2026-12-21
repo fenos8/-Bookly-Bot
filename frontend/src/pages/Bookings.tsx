@@ -31,7 +31,7 @@ export default function Bookings() {
         <Button onClick={() => setNewOpen(true)} data-testid="bookings-new-button"><Plus className="size-4" />{t("new_booking")}</Button>
       </PageHeader>
       <Panel>
-        <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mb-5 grid gap-2.5 rounded-xl border border-border/70 bg-muted/20 p-3 sm:grid-cols-2 xl:grid-cols-5">
           <Input placeholder={t("search")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} data-testid="bookings-search-input" />
           <Input type="date" value={f.date_from} onChange={(e) => setF({ ...f, date_from: e.target.value })} data-testid="bookings-from-input" />
           <Input type="date" value={f.date_to} onChange={(e) => setF({ ...f, date_to: e.target.value })} data-testid="bookings-to-input" />
@@ -50,8 +50,8 @@ export default function Bookings() {
           <EmptyState title={t("empty_title")} testId="bookings-empty" />
         ) : (
           <>
-            <p className="mb-2 text-xs text-muted-foreground" data-testid="bookings-count">{t("total")}: {rows.length}</p>
-            <Table data-testid="bookings-table">
+            <div className="mb-3 flex items-center justify-between"><p className="text-xs font-medium text-muted-foreground" data-testid="bookings-count">{t("total")}: <span className="font-mono-num font-semibold text-foreground">{rows.length}</span></p><span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("nav_bookings")}</span></div>
+            <div className="overflow-x-auto rounded-xl border border-border/70"><Table data-testid="bookings-table">
               <TableHeader>
                 <TableRow>
                   <TableHead>{t("date")}</TableHead><TableHead>{t("client")}</TableHead><TableHead>{t("service")}</TableHead>
@@ -61,7 +61,7 @@ export default function Bookings() {
               </TableHeader>
               <TableBody>
                 {rows.slice(0, 300).map((b) => (
-                  <TableRow key={b.id} className="cursor-pointer" onClick={() => setSel(b)} data-testid={`booking-row-${b.id}`}>
+                  <TableRow key={b.id} className="cursor-pointer transition-colors hover:bg-muted/40" onClick={() => setSel(b)} data-testid={`booking-row-${b.id}`}>
                     <TableCell className="whitespace-nowrap"><span className="font-mono-num">{fmtDate(b.date, lang, "dd.MM")} {b.start_time}</span></TableCell>
                     <TableCell><p className="font-medium">{b.client_name}</p><p className="text-xs text-muted-foreground">{b.client_phone}</p></TableCell>
                     <TableCell>
@@ -73,7 +73,7 @@ export default function Bookings() {
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+            </Table></div>
           </>
         )}
       </Panel>
