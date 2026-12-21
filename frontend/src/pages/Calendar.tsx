@@ -121,11 +121,11 @@ export default function Calendar() {
               {view === "day"
                 ? active.map((s) => (
                   <Column key={s.id} items={bookings.filter((b) => b.staff_id === s.id)} dayStart={dayStart} onPick={setSel}
-                    onEmpty={() => setNb({ date, staff_id: s.id })} colorOf={() => s.color} label={(b) => b.service_name} />
+                    onEmpty={(time) => setNb({ date, staff_id: s.id, start_time: time })} colorOf={() => s.color} label={(b) => b.service_name} />
                 ))
                 : weekDays.map((d) => (
                   <Column key={d} items={weekFiltered.filter((b) => b.date === d)} dayStart={dayStart} onPick={setSel}
-                    onEmpty={() => setNb({ date: d, staff_id: weekStaff || undefined })} colorOf={(b) => colorMap[b.staff_id] ?? "#0284C7"} label={(b) => `${b.service_name} · ${b.staff_name}`} />
+                    onEmpty={(time) => setNb({ date: d, staff_id: weekStaff || undefined, start_time: time })} colorOf={(b) => colorMap[b.staff_id] ?? "#0284C7"} label={(b) => `${b.service_name} · ${b.staff_name}`} />
                 ))}
             </div>
           </div>
