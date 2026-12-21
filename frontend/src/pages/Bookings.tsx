@@ -61,7 +61,20 @@ export default function Bookings() {
               </TableHeader>
               <TableBody>
                 {rows.slice(0, 300).map((b) => (
-                  <TableRow key={b.id} className="cursor-pointer transition-colors hover:bg-muted/40" onClick={() => setSel(b)} data-testid={`booking-row-${b.id}`}>
+                  <TableRow
+                    key={b.id}
+                    tabIndex={0}
+                    aria-label={`${b.client_name}, ${b.service_name}, ${fmtDate(b.date, lang, "dd.MM")}, ${b.start_time}`}
+                    className="cursor-pointer transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    onClick={() => setSel(b)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSel(b);
+                      }
+                    }}
+                    data-testid={`booking-row-${b.id}`}
+                  >
                     <TableCell className="whitespace-nowrap"><span className="font-mono-num">{fmtDate(b.date, lang, "dd.MM")} {b.start_time}</span></TableCell>
                     <TableCell><p className="font-medium">{b.client_name}</p><p className="text-xs text-muted-foreground">{b.client_phone}</p></TableCell>
                     <TableCell>
