@@ -16,7 +16,7 @@ function PhonePreview() {
   const { lang } = useT();
   const ru = lang === "ru";
   return (
-    <div className="relative mx-auto w-full max-w-[340px] rounded-[2rem] border-8 border-foreground/90 bg-[var(--tg-bg)] shadow-2xl" data-testid="landing-phone-preview">
+    <div className="relative mx-auto w-full max-w-[340px] rounded-[2rem] border-[7px] border-[#26332B] bg-[var(--tg-bg)] shadow-[0_35px_90px_-28px_rgba(32,49,38,.42)]" data-testid="landing-phone-preview">
       <div className="flex items-center gap-2 rounded-t-[1.4rem] bg-[var(--tg-header)] px-4 py-3">
         <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"><Bot className="size-4" /></span>
         <div><p className="text-sm font-semibold">Luxe Barbershop</p><p className="text-[11px] text-sky-500">bot</p></div>
@@ -41,7 +41,7 @@ export default function Landing() {
   const { t } = useT();
   return (
     <div className="min-h-screen overflow-hidden bg-background">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top_left,rgba(2,132,199,0.18),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_18%_12%,rgba(72,133,98,0.17),transparent_48%),radial-gradient(ellipse_at_85%_28%,rgba(210,174,118,0.13),transparent_42%)]" />
       <header className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo />
         <div className="flex items-center gap-2">
@@ -49,13 +49,13 @@ export default function Landing() {
           <Link to="/login" className={buttonVariants({ variant: "ghost", size: "sm" })} data-testid="landing-login-link">{t("sign_in")}</Link>
         </div>
       </header>
-      <section className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-8 md:grid-cols-[1.15fr_1fr] md:pt-16">
+      <section className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-10 md:grid-cols-[1.08fr_0.92fr] md:pt-20">
         <div className="space-y-7 bb-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full border bg-card/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
             <span className="size-1.5 rounded-full bg-emerald-500 bb-pulse-dot" />{t("for_any")}
           </span>
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl" data-testid="landing-hero-title">{t("hero_title")}</h1>
-          <p className="max-w-xl text-base text-muted-foreground md:text-lg">{t("hero_sub")}</p>
+          <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.35rem]" data-testid="landing-hero-title">{t("hero_title")}</h1>
+          <p className="max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">{t("hero_sub")}</p>
           <div className="flex flex-wrap gap-3">
             <Link to="/register" className={buttonVariants({ size: "lg" })} data-testid="landing-start-button">{t("cta_start")}</Link>
             <Link to="/login" className={buttonVariants({ size: "lg", variant: "outline" })} data-testid="landing-demo-button">{t("cta_demo")}</Link>
@@ -63,9 +63,9 @@ export default function Landing() {
         </div>
         <PhonePreview />
       </section>
-      <section className="relative mx-auto grid max-w-6xl gap-4 px-5 pb-20 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative mx-auto grid max-w-6xl gap-4 px-5 pb-24 sm:grid-cols-2 lg:grid-cols-4">
         {FEATS.map(([Icon, k, d], i) => (
-          <div key={k} className="rounded-xl border bg-card p-5 transition-transform duration-200 hover:-translate-y-0.5 bb-fade-up" style={{ animationDelay: `${i * 60}ms` }}>
+          <div key={k} className="rounded-2xl border border-border/80 bg-card/85 p-6 shadow-[0_14px_34px_-30px_rgba(32,49,38,.38)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg bb-fade-up" style={{ animationDelay: `${i * 60}ms` }}>
             <Icon className="mb-3 size-5 text-primary" />
             <h3 className="font-semibold">{t(k)}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{t(d)}</p>
