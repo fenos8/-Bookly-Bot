@@ -54,84 +54,84 @@
 }
 
 :root {
-    --background: #F8FAFC;
-    --foreground: #0F172A;
-    --card: #FFFFFF;
-    --card-foreground: #0F172A;
-    --popover: #FFFFFF;
-    --popover-foreground: #0F172A;
-    --primary: #0284C7;
+    --background: #F6F5F0;
+    --foreground: #202923;
+    --card: #FFFEFA;
+    --card-foreground: #202923;
+    --popover: #FFFEFA;
+    --popover-foreground: #202923;
+    --primary: #26745B;
     --primary-foreground: #FFFFFF;
-    --secondary: #F1F5F9;
-    --secondary-foreground: #0F172A;
-    --muted: #F1F5F9;
-    --muted-foreground: #475569;
-    --accent: #E0F2FE;
-    --accent-foreground: #075985;
-    --destructive: #DC2626;
-    --border: #E2E8F0;
-    --input: #E2E8F0;
-    --ring: #0EA5E9;
-    --chart-1: #0284C7;
-    --chart-2: #10B981;
-    --chart-3: #F59E0B;
-    --chart-4: #E11D48;
-    --chart-5: #8B5CF6;
-    --radius: 0.75rem;
-    --sidebar: #FFFFFF;
-    --sidebar-foreground: #0F172A;
-    --sidebar-primary: #0284C7;
+    --secondary: #EDEFE8;
+    --secondary-foreground: #26352D;
+    --muted: #ECEEE8;
+    --muted-foreground: #68736B;
+    --accent: #E3EEE7;
+    --accent-foreground: #205A45;
+    --destructive: #C6534D;
+    --border: #E4E6DE;
+    --input: #DDE2D9;
+    --ring: #4B9878;
+    --chart-1: #26745B;
+    --chart-2: #D19A52;
+    --chart-3: #7A9D86;
+    --chart-4: #C76B5E;
+    --chart-5: #8B83A8;
+    --radius: 0.9rem;
+    --sidebar: #F0F1EB;
+    --sidebar-foreground: #26352D;
+    --sidebar-primary: #26745B;
     --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #F1F5F9;
-    --sidebar-accent-foreground: #0F172A;
-    --sidebar-border: #E2E8F0;
-    --sidebar-ring: #0EA5E9;
-    --tg-bg: #DCE6EF;
-    --tg-bot: #FFFFFF;
-    --tg-user: #EEFFDE;
-    --tg-btn: rgba(255,255,255,0.72);
-    --tg-btn-text: #2481CC;
-    --tg-header: #FFFFFF;
+    --sidebar-accent: #E4EAE2;
+    --sidebar-accent-foreground: #205A45;
+    --sidebar-border: #E0E4DB;
+    --sidebar-ring: #4B9878;
+    --tg-bg: #E9EEE8;
+    --tg-bot: #FFFEFA;
+    --tg-user: #DCEBDD;
+    --tg-btn: rgba(255,255,255,0.78);
+    --tg-btn-text: #26745B;
+    --tg-header: #FFFEFA;
 }
 
 .dark {
-    --background: #0B0E14;
-    --foreground: #F8FAFC;
-    --card: #131823;
-    --card-foreground: #F1F5F9;
-    --popover: #131823;
-    --popover-foreground: #F1F5F9;
-    --primary: #38BDF8;
-    --primary-foreground: #0B0E14;
-    --secondary: #1A2130;
-    --secondary-foreground: #F1F5F9;
-    --muted: #1A2130;
-    --muted-foreground: #94A3B8;
-    --accent: #0C2A3D;
-    --accent-foreground: #BAE6FD;
-    --destructive: #F87171;
-    --border: #1E293B;
-    --input: #243044;
-    --ring: #38BDF8;
-    --chart-1: #38BDF8;
-    --chart-2: #34D399;
-    --chart-3: #FBBF24;
-    --chart-4: #FB7185;
-    --chart-5: #A78BFA;
-    --sidebar: #0D111A;
-    --sidebar-foreground: #E2E8F0;
-    --sidebar-primary: #38BDF8;
-    --sidebar-primary-foreground: #0B0E14;
-    --sidebar-accent: #161D2B;
-    --sidebar-accent-foreground: #F8FAFC;
-    --sidebar-border: #1E293B;
-    --sidebar-ring: #38BDF8;
-    --tg-bg: #0E1621;
-    --tg-bot: #182533;
-    --tg-user: #2B5278;
-    --tg-btn: #1C2A38;
-    --tg-btn-text: #6AB3F3;
-    --tg-header: #17212B;
+    --background: #151B18;
+    --foreground: #F1F4EF;
+    --card: #1D2621;
+    --card-foreground: #F1F4EF;
+    --popover: #1D2621;
+    --popover-foreground: #F1F4EF;
+    --primary: #77B99A;
+    --primary-foreground: #14251C;
+    --secondary: #26332B;
+    --secondary-foreground: #E9F0E9;
+    --muted: #26332B;
+    --muted-foreground: #A0ADA3;
+    --accent: #243C30;
+    --accent-foreground: #C5E7D1;
+    --destructive: #F17B72;
+    --border: #303D34;
+    --input: #344239;
+    --ring: #77B99A;
+    --chart-1: #77B99A;
+    --chart-2: #D8AD72;
+    --chart-3: #93B79D;
+    --chart-4: #E28A7F;
+    --chart-5: #B3A8D1;
+    --sidebar: #19211C;
+    --sidebar-foreground: #E6EEE7;
+    --sidebar-primary: #77B99A;
+    --sidebar-primary-foreground: #14251C;
+    --sidebar-accent: #253229;
+    --sidebar-accent-foreground: #F1F4EF;
+    --sidebar-border: #303D34;
+    --sidebar-ring: #77B99A;
+    --tg-bg: #17251E;
+    --tg-bot: #24342B;
+    --tg-user: #31513C;
+    --tg-btn: #293C31;
+    --tg-btn-text: #B9E4C8;
+    --tg-header: #1D2B23;
 }
 
 @layer base {
@@ -140,6 +140,7 @@
     }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on;
     }
   html {
     @apply font-sans;
@@ -160,3 +161,13 @@
   background-size: 48px 48px, 64px 64px;
 }
 .font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+
+/* Portfolio polish: softer surfaces, quieter borders and consistent motion. */
+@layer base {
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+}
+@layer utilities {
+  .bb-surface { background: var(--card); border: 1px solid var(--border); box-shadow: 0 10px 30px -24px rgba(28, 48, 36, .28); }
+}
