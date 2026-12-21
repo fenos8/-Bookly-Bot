@@ -44,9 +44,15 @@ export default function Login() {
   const nav = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const onLoginSuccess = () => { beginSession(); nav("/app"); };
   const login = useMutation({
     mutationFn: () => apiPost<UserOut>("/auth/login", { email, password }),
-    onSuccess: () => { beginSession(); nav("/app"); },
+    onSuccess: onLoginSuccess,
+  });
+  const demoLogin = useMutation({
+    mutationFn: (demoEmail: string) =>
+      apiPost<UserOut>(`/auth/demo-login?email=${encodeURIComponent(demoEmail)}`),
+    onSuccess: onLoginSuccess,
   });
   const submit = (e: FormEvent) => { e.preventDefault(); login.mutate(); };
   return (
@@ -64,12 +70,18 @@ export default function Login() {
         <p className="mb-3 mt-1 text-xs text-muted-foreground">{t("demo_account_hint")}</p>
         <div className="space-y-1.5">
           {DEMO.map((d) => (
-            <button key={d.email} type="button" onClick={() => setEmail(d.email)} aria-pressed={email === d.email} data-testid={`demo-fill-${d.email.split("@")[0]}-${d.email.split("@")[1].split(".")[0]}`}
-              className="flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-sm transition-colors duration-150 hover:border-primary/60 hover:bg-accent">
-              <span className="font-medium">{d.label}</span><span className="text-xs text-muted-foreground">{d.email}</span>
+            <button key={d.email} type="button" onClick={() => demoLogin.mutate(d.email)}
+              disabled={demoLogin.isPending} data-testid={`demo-login-${d.email.split("@")[0]}-${d.email.split("@")[1].split(".")[0]}`}
+              className="flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-sm transition-colors duration-150 hover:border-primary/60 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60">
+              <span className="font-medium">{d.label}</span>
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                {demoLogin.isPending && <Loader2 className="size-3 animate-spin" />}
+                {d.email}
+              </span>
             </button>
           ))}
         </div>
+        {demoLogin.isError && <p className="text-sm text-destructive" role="alert">Не удалось войти в демо. Проверь локальные настройки backend.</p>}
       </div>
       <p className="text-sm text-muted-foreground">{t("no_account")} <Link to="/register" className="font-medium text-primary" data-testid="go-register-link">{t("sign_up")}</Link></p>
     </AuthLayout>
