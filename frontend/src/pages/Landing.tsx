@@ -22,7 +22,7 @@ function PhonePreview() {
         <div><p className="text-sm font-semibold">Luxe Barbershop</p><p className="text-[11px] text-primary">bot</p></div>
       </div>
       <div className="tg-pattern space-y-2 p-3 text-[13px]">
-        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[var(--tg-bot)] px-3 py-2 shadow-sm">{ru ? "Выберите время на 14.06:" : "Available times on 14.06:"}</div>
+        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[var(--tg-bot)] px-3 py-2 shadow-sm">{ru ? "Демонстрация выбора времени · 14.06" : "Time selection preview · 14.06"}</div>
         <div className="grid grid-cols-4 gap-1">
           {["10:00", "11:30", "13:00", "15:30", "16:00", "17:30", "18:00", "19:30"].map((t, i) => (
             <span key={t} className={cn("rounded-lg bg-[var(--tg-btn)] py-1.5 text-center text-xs font-medium text-[var(--tg-btn-text)]", i === 4 && "ring-2 ring-primary")}>{t}</span>
@@ -57,8 +57,8 @@ export default function Landing() {
           <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.35rem]" data-testid="landing-hero-title">{t("hero_title")}</h1>
           <p className="max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">{t("hero_sub")}</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/register" className={buttonVariants({ size: "lg" })} data-testid="landing-start-button">{t("cta_start")}</Link>
-            <Link to="/login" className={buttonVariants({ size: "lg", variant: "outline" })} data-testid="landing-demo-button">{t("cta_demo")}</Link>
+            <Link to="/login" className={buttonVariants({ size: "lg" })} data-testid="landing-start-button">{t("cta_start")}</Link>
+            <Link to="/register" className={buttonVariants({ size: "lg", variant: "outline" })} data-testid="landing-demo-button">{t("cta_demo")}</Link>
           </div>
         </div>
         <PhonePreview />
