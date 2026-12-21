@@ -27,6 +27,9 @@ function SlotPicker({ serviceId, date, staffId, exclude, value, onChange }: {
     queryFn: () => apiGet<Slot[]>(`/slots?service_id=${serviceId}&date=${date}${staffId ? `&staff_id=${staffId}` : ""}${exclude ? `&exclude=${exclude}` : ""}`),
     enabled: !!serviceId && !!date,
   });
+  useEffect(() => {
+    if (q.data && value && !q.data.some((slot) => slot.time === value)) onChange("");
+  }, [q.data, value, onChange]);
   if (!serviceId) return <p className="text-sm text-muted-foreground">{t("select_service_first")}</p>;
   if (q.isLoading) return <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("loading")}</div>;
   if (q.isError) return <p className="text-sm text-destructive">{t("load_failed")}</p>;
@@ -56,7 +59,7 @@ export function NewBookingDialog({ open, onOpenChange, defaults }: {
   const [mode, setMode] = useState<"existing" | "new">("existing");
   const [clientQ, setClientQ] = useState("");
   const [form, setForm] = useState({ client_id: "", client_name: "", client_phone: "", service_id: "", staff_id: "", date: today, start_time: "", notes: "" });
-  const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v, ...(k !== "start_time" && k !== "notes" && k !== "client_id" && k !== "client_name" && k !== "client_phone" ? { start_time: "" } : {}) }));
+  const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v, ...(k !== "start_time" && k !== "notes" && k !== "client_id" && k !== "client_name" && k !== "client_phone" && k !== "service_id" ? { start_time: "" } : {}) }));
 
   useEffect(() => {
     if (open) setForm((f) => ({ ...f, date: defaults?.date ?? today, staff_id: isOwner ? defaults?.staff_id ?? "" : me.user.staff_id ?? "", start_time: defaults?.start_time ?? "" }));
