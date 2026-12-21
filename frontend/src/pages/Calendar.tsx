@@ -48,7 +48,7 @@ export default function Calendar() {
   const [date, setDate] = useState(today);
   const [weekStaff, setWeekStaff] = useState<string>("");
   const [sel, setSel] = useState<Booking | null>(null);
-  const [nb, setNb] = useState<{ date?: string; staff_id?: string } | null>(null);
+  const [nb, setNb] = useState<{ date?: string; staff_id?: string; start_time?: string } | null>(null);
 
   const weekStart = addDays(date, -weekdayIdx(date));
   const from = view === "day" ? date : weekStart;
