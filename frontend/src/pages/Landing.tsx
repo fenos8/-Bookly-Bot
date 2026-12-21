@@ -19,7 +19,7 @@ function PhonePreview() {
     <div className="relative mx-auto w-full max-w-[340px] rounded-[2rem] border-[7px] border-[#26332B] bg-[var(--tg-bg)] shadow-[0_35px_90px_-28px_rgba(32,49,38,.42)]" data-testid="landing-phone-preview">
       <div className="flex items-center gap-2 rounded-t-[1.4rem] bg-[var(--tg-header)] px-4 py-3">
         <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"><Bot className="size-4" /></span>
-        <div><p className="text-sm font-semibold">Luxe Barbershop</p><p className="text-[11px] text-sky-500">bot</p></div>
+        <div><p className="text-sm font-semibold">Luxe Barbershop</p><p className="text-[11px] text-primary">bot</p></div>
       </div>
       <div className="tg-pattern space-y-2 p-3 text-[13px]">
         <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[var(--tg-bot)] px-3 py-2 shadow-sm">{ru ? "Выберите время на 14.06:" : "Available times on 14.06:"}</div>
