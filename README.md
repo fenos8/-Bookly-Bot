@@ -1,67 +1,92 @@
 # Bookly Bot
 
-Bookly Bot is an appointment-booking project with a React admin interface and a FastAPI backend. The intended product combines a Telegram booking bot with a web dashboard for businesses. The current recovered source is an incomplete development version, not a production-ready service.
+**Bookly Bot** is a portfolio project for appointment management: a web dashboard for a small service business, backed by a Python API and MongoDB. It demonstrates a full-stack workflow across authentication, business data, bookings, calendar views, and reporting.
 
-## Current implementation
+> **Project status:** development / portfolio demo. The core local flows have been exercised, but this is not presented as a production-ready booking service. Telegram delivery is simulated; real Bot API delivery and production operations are outside the current demo scope.
 
-Available frontend routes:
-- `/` — landing page
-- `/login` — sign in
-- `/register` — create a business workspace
-- `/app` — dashboard
-- `/app/calendar` — day/week calendar
-- `/app/bookings` — booking list and booking dialogs
+## What the demo includes
 
-The frontend currently exposes only the dashboard, calendar, and bookings in the authenticated navigation. Other admin sections (clients, services, staff, reports, reminders, bot settings) are not yet connected to frontend pages.
+### Web application
+- Public landing page and account registration / sign-in.
+- Dashboard with booking and business overview.
+- Calendar with day and week views.
+- Booking list and booking dialogs.
+- Shared application shell, responsive layout, reusable UI components, and Russian / English interface support.
 
-Backend modules include authentication, business catalog, clients, bookings, statistics, a Telegram conversation simulator, and scheduled notification handling. The notification gateway is currently a simulator; a real Telegram Bot API integration has not been verified.
+### Backend
+- FastAPI application with typed Pydantic request and response models.
+- Session-based authentication using HTTP-only cookies.
+- MongoDB persistence for business workspaces, users, services, staff, clients, bookings, and notifications.
+- Booking and availability logic, statistics endpoints, and a Telegram conversation simulator.
+- Business-scoped data access in the API.
 
-## Stack
+## Screens and routes
 
-- Frontend: React 19, TypeScript, Vite 8, React Router, TanStack Query, Tailwind CSS 4.
-- Backend: Python, FastAPI, Pydantic 2, Motor/PyMongo, MongoDB.
-- End-to-end test tooling: Playwright configuration is present. A complete test suite has not yet been recovered or verified.
+| Route | Purpose |
+| --- | --- |
+| `/` | Product landing page |
+| `/login` | Sign in |
+| `/register` | Create a business workspace |
+| `/app` | Dashboard |
+| `/app/calendar` | Day / week calendar |
+| `/app/bookings` | Booking management |
 
-## Requirements
+The backend also exposes API modules for authentication, business settings, services, staff, clients, bookings, slots, statistics, notifications, and the bot conversation simulator. Not every backend module currently has a dedicated dashboard screen.
 
-- Node.js version supported by Vite 8.
-- npm (or Yarn, if you provide a matching lockfile).
-- Python 3.11+.
-- A reachable MongoDB instance.
+## Technology
 
-## Local setup (Windows PowerShell)
+- **Frontend:** React 19, TypeScript, Vite 8, React Router, TanStack Query, Tailwind CSS 4, Recharts, Motion.
+- **Backend:** Python, FastAPI, Pydantic 2, Motor / PyMongo.
+- **Database:** MongoDB.
+- **Tooling:** npm, TypeScript, Oxlint, pytest, Git.
 
-### 1. Configure MongoDB and backend
+## Run locally
 
-From the repository root:
+### Requirements
+
+- Node.js compatible with Vite 8.
+- npm.
+- Python 3.13 recommended.
+- Local MongoDB Community Server or another MongoDB instance.
+
+### 1. Configure the backend
+
+From the repository root in PowerShell:
 
 ```powershell
 Copy-Item backend/.env.example backend/.env
 ```
 
-Edit `backend/.env` and set `MONGO_URL`, `DB_NAME`, `CORS_ORIGINS`, and `APP_TZ` for your environment. Do not commit `.env`.
+Keep the local database isolated from any production environment. For a local demo, set these values in `backend/.env`:
 
-Then:
-
-```powershell
-py -3.11 -m venv backend/.venv
-.\backend\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r backend/requirements.txt
+```dotenv
+MONGO_URL=mongodb://127.0.0.1:27017
+DB_NAME=bookly_demo
+CORS_ORIGINS=http://localhost:3000
+APP_TZ=UTC
+BOOKLY_DEMO_PASSWORD=replace-with-a-local-demo-password
 ```
 
-Start the API from the backend directory:
+Create the environment and install dependencies:
+
+```powershell
+py -3.13 -m venv backend/.venv
+.\backend\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+```
+
+Start the API:
 
 ```powershell
 Set-Location backend
-uvicorn server:app --host 127.0.0.1 --port 8001 --reload
+.\.venv\Scripts\python.exe -m uvicorn server:app --host 127.0.0.1 --port 8001 --reload
 ```
 
-The API is mounted under `/api`. A basic root endpoint is available at `http://127.0.0.1:8001/api/`.
+The API root is available at `http://127.0.0.1:8001/api/`.
 
 ### 2. Start the frontend
 
-Open a second PowerShell window:
+In a second PowerShell window:
 
 ```powershell
 Set-Location frontend
@@ -69,28 +94,49 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. Vite proxies relative `/api/*` requests to `http://localhost:8001`.
+Open `http://localhost:3000`. Vite proxies `/api/*` requests to the local backend.
 
 ### 3. Optional demo data
 
-The seed script requires `BOOKLY_DEMO_PASSWORD` in `backend/.env`. Set a local demo password before running it. Then, from the backend directory:
+The seed script reads `BOOKLY_DEMO_PASSWORD` from `backend/.env`. Set a local-only demo password before running it:
 
 ```powershell
-python seed.py
+Set-Location backend
+.\.venv\Scripts\python.exe seed.py
 ```
 
-Do not use the demo password for a real account or production environment.
+Do not reuse a personal password. The seed script is optional; a workspace can also be created through the registration page.
 
-## Configuration and security notes
+## Verification snapshot
 
-- Session authentication uses an HTTP-only cookie. Passwords are stored as bcrypt hashes; session tokens are stored as SHA-256 digests.
-- Every business workspace is scoped by its business ID in backend routes. This still needs a full security review and tests before production use.
-- Keep database URLs, passwords, bot tokens, and other credentials out of Git. Only `backend/.env.example` belongs in the repository.
-- `CORS_ORIGINS` should contain only trusted frontend origins.
-- The bot UI/backend currently includes a simulator. Do not advertise real Telegram message delivery until the Telegram Bot API integration is implemented and tested.
+The following checks have been completed locally during development:
 
-## Verification status
+- Frontend TypeScript typecheck and production build.
+- FastAPI local startup and API root response.
+- Local MongoDB connectivity through both PyMongo and Motor.
+- Registration, login, and authenticated profile retrieval.
+- Service create, list, update, and delete operations against the isolated local demo database.
 
-The source has been recovered into GitHub and the first routing correction has been committed. No local install, frontend build, backend startup, database integration test, or end-to-end test has been run in this environment yet. Treat all runtime behavior as unverified until those checks pass.
+This is a manual development snapshot, not a claim that a complete automated or end-to-end test suite exists. Run the frontend checks with:
 
-Repository recovery notes: see [RECOVERY.md](RECOVERY.md).
+```powershell
+Set-Location frontend
+npm run typecheck
+npm run build
+npm run lint
+```
+
+## Demo boundaries
+
+- Telegram conversation handling currently uses a simulator; do not interpret it as real Telegram message delivery.
+- No real payment processing is included.
+- The project is intended to demonstrate product thinking, frontend implementation, API design, persistence, and full-stack integration—not to accept real customer bookings.
+
+## Portfolio presentation
+
+When presenting the project, focus on:
+1. The business workflow from workspace creation to booking management.
+2. The React / TypeScript frontend and its calendar and dashboard UI.
+3. The FastAPI API, session authentication, and MongoDB data model.
+4. The distinction between implemented demo functionality and integrations intentionally left simulated.
+
