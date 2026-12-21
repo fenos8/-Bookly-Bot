@@ -45,7 +45,7 @@ function SlotPicker({ serviceId, date, staffId, exclude, value, onChange }: {
 }
 
 export function NewBookingDialog({ open, onOpenChange, defaults }: {
-  open: boolean; onOpenChange: (o: boolean) => void; defaults?: { date?: string; staff_id?: string };
+  open: boolean; onOpenChange: (o: boolean) => void; defaults?: { date?: string; staff_id?: string; start_time?: string };
 }) {
   const { t } = useT();
   const { today, isOwner, me } = useBiz();
@@ -59,8 +59,8 @@ export function NewBookingDialog({ open, onOpenChange, defaults }: {
   const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v, ...(k !== "start_time" && k !== "notes" && k !== "client_id" && k !== "client_name" && k !== "client_phone" ? { start_time: "" } : {}) }));
 
   useEffect(() => {
-    if (open) setForm((f) => ({ ...f, date: defaults?.date ?? today, staff_id: isOwner ? defaults?.staff_id ?? "" : me.user.staff_id ?? "", start_time: "" }));
-  }, [open, defaults?.date, defaults?.staff_id, today, isOwner, me.user.staff_id]);
+    if (open) setForm((f) => ({ ...f, date: defaults?.date ?? today, staff_id: isOwner ? defaults?.staff_id ?? "" : me.user.staff_id ?? "", start_time: defaults?.start_time ?? "" }));
+  }, [open, defaults?.date, defaults?.staff_id, defaults?.start_time, today, isOwner, me.user.staff_id]);
 
   const svcStaff = useMemo(() => (staff.data ?? []).filter((s) => s.active && (!form.service_id || s.service_ids.includes(form.service_id))), [staff.data, form.service_id]);
   const filteredClients = useMemo(() => (clients.data ?? []).filter((c) => !clientQ || `${c.name} ${c.phone}`.toLowerCase().includes(clientQ.toLowerCase())), [clients.data, clientQ]);
