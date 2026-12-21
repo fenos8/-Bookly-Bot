@@ -41,7 +41,7 @@ export default function Dashboard() {
       </PageHeader>
       {q.isError ? <Panel><ErrorState onRetry={() => q.refetch()} /></Panel> : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
             {!d ? Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-muted" />) : (
               <>
                 <Kpi accent icon={CalendarCheck2} label={t("kpi_today")} value={String(d.today_bookings)} sub={`${m(d.today_expected)} ${t("kpi_expected")}`} testId="kpi-today" />
@@ -80,8 +80,8 @@ export default function Dashboard() {
                 <ul className="divide-y" data-testid="upcoming-list">
                   {d.upcoming.map((b) => (
                     <li key={b.id}>
-                      <button onClick={() => setSel(b)} className="flex w-full items-center gap-3 py-2.5 text-left transition-colors duration-150 hover:bg-muted/40" data-testid={`upcoming-item-${b.id}`}>
-                        <div className="w-14 shrink-0 text-center">
+                      <button onClick={() => setSel(b)} className="flex w-full items-center gap-2 py-2.5 text-left transition-colors duration-150 hover:bg-muted/40" data-testid={`upcoming-item-${b.id}`}>
+                        <div className="w-12 shrink-0 text-center">
                           <p className="font-mono-num text-sm font-semibold">{b.start_time}</p>
                           <p className="text-[11px] text-muted-foreground">{b.date === me.today ? t("today") : fmtDate(b.date, lang, "d MMM")}</p>
                         </div>
@@ -89,7 +89,7 @@ export default function Dashboard() {
                           <p className="truncate text-sm font-medium">{b.client_name}</p>
                           <p className="truncate text-xs text-muted-foreground">{b.service_name} · {b.staff_name}</p>
                         </div>
-                        <StatusBadge status={b.status} />
+                        <div className="max-w-[76px] shrink-0 [&>span]:whitespace-normal [&>span]:text-center [&>span]:text-[10px] [&>span]:leading-tight"><StatusBadge status={b.status} /></div>
                       </button>
                     </li>
                   ))}
