@@ -115,11 +115,11 @@ In a second PowerShell window:
 
 ```powershell
 Set-Location frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Vite proxies `/api/*` requests to the local backend.
+Open `http://localhost:3000`. Vite proxies `/api/*` requests to the local backend. The frontend lockfile is committed, so `npm ci` installs the recorded dependency tree.
 
 ### 3. Optional demo data
 
@@ -145,6 +145,7 @@ With `APP_ENV=development` and `BOOKLY_DEMO_LOGIN_ENABLED=true`, the login page 
 The following checks have been completed locally during development:
 
 - Frontend TypeScript typecheck and production build.
+- Frontend Oxlint run: 0 errors and 6 non-blocking Fast Refresh warnings.
 - FastAPI local startup and API root response.
 - Local MongoDB connectivity through both PyMongo and Motor.
 - Registration, login, and authenticated profile retrieval.
@@ -167,6 +168,8 @@ npm run lint
 
 ## Portfolio presentation
 
+A concise case study covering the product, architecture, engineering focus, demo walkthrough, verification, and limitations is available in **[docs/PORTFOLIO.md](docs/PORTFOLIO.md)**.
+
 ### Suggested 3-minute walkthrough
 
 When presenting the project, use a short walkthrough:
@@ -185,5 +188,13 @@ When presenting the project, use a short walkthrough:
 - Modeling a practical domain workflow: services, staff availability, clients, bookings, and dashboard summaries.
 - Communicating scope honestly by separating implemented demo behavior from integrations that are simulated or out of scope.
 
-For a polished portfolio entry, add current screenshots of the landing page, dashboard, and calendar to a `docs/screenshots/` folder and embed them here once captured.
+### Screenshots
 
+Add genuine screenshots from the running local application to `docs/screenshots/` and embed them here once captured:
+
+- `landing.png` — landing page.
+- `dashboard.png` — dashboard with populated demo data.
+- `calendar.png` — calendar with appointments visible.
+- `bookings.png` — bookings list and filters.
+
+Do not use mockups or generated images as substitutes for screenshots of the working application.
