@@ -17,7 +17,7 @@ function Column({ items, dayStart, onPick, onEmpty, colorOf, label }: {
   items: Booking[]; dayStart: number; onPick: (b: Booking) => void; onEmpty: (time: string) => void; colorOf: (b: Booking) => string; label: (b: Booking) => string;
 }) {
   return (
-    <div className="relative border-l" onClick={(e) => {
+    <div className="relative border-l border-border/70" onClick={(e) => {
       const y = e.clientY - e.currentTarget.getBoundingClientRect().top;
       const m = dayStart + Math.floor((y / HOUR_PX) * 2) * 30;
       onEmpty(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
@@ -27,7 +27,7 @@ function Column({ items, dayStart, onPick, onEmpty, colorOf, label }: {
         const h = Math.max((b.duration / 60) * HOUR_PX - 3, 22);
         return (
           <button key={b.id} onClick={(e) => { e.stopPropagation(); onPick(b); }} data-testid={`cal-booking-${b.id}`}
-            className={cn("absolute inset-x-1 overflow-hidden rounded-md border-l-[3px] bg-card px-2 py-1 text-left text-xs shadow-sm transition-transform duration-150 hover:z-10 hover:scale-[1.02]",
+            className={cn("absolute inset-x-1 overflow-hidden rounded-lg border border-border/70 border-l-[3px] bg-card/95 px-2.5 py-2 text-left text-xs shadow-[0_3px_12px_-9px_rgba(25,45,34,.5)] transition-all duration-150 hover:z-10 hover:-translate-y-0.5 hover:shadow-md focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               b.status === "completed" && "opacity-70", b.status === "no_show" && "opacity-50 line-through", b.status === "pending" && "border-dashed")}
             style={{ top, height: h, borderLeftColor: colorOf(b), background: `color-mix(in oklab, ${colorOf(b)} 14%, var(--card))` }}>
             <p className="font-mono-num font-semibold">{b.start_time}–{b.end_time}</p>
@@ -92,22 +92,22 @@ export default function Calendar() {
         )}
       </div>
       {q.isError ? <ErrorState onRetry={() => q.refetch()} /> : (
-        <div className="overflow-x-auto rounded-xl border bg-card" data-testid="calendar-grid">
-          <div style={{ minWidth: 64 + columns * 150 }}>
-            <div className="sticky top-0 z-10 grid border-b bg-card/95 backdrop-blur" style={{ gridTemplateColumns: `64px repeat(${columns}, minmax(150px, 1fr))` }}>
+        <div className="overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-[0_14px_36px_-32px_rgba(32,49,38,.42)]" data-testid="calendar-grid">
+          <div style={{ minWidth: 64 + columns * 164 }}>
+            <div className="sticky top-0 z-10 grid border-b bg-card/95 backdrop-blur" style={{ gridTemplateColumns: `64px repeat(${columns}, minmax(164px, 1fr))` }}>
               <div />
               {view === "day" ? active.map((s) => {
                 const off = !s.schedule[weekdayIdx(date)]?.enabled || !wh[weekdayIdx(date)]?.enabled;
                 return (
-                  <div key={s.id} className="flex items-center gap-2 border-l px-3 py-2.5">
+                  <div key={s.id} className="flex min-w-0 items-center gap-2 border-l border-border/70 bg-muted/20 px-3 py-3">
                     <Avatar name={s.name} url={s.avatar_url} color={s.color} size={28} />
                     <div className="min-w-0"><p className="truncate text-sm font-semibold">{s.name}</p><p className="truncate text-[11px] text-muted-foreground">{off ? t("off_day") : s.position}</p></div>
                   </div>
                 );
               }) : weekDays.map((d, i) => (
-                <button key={d} onClick={() => { setDate(d); setView("day"); }} className={cn("border-l px-3 py-2.5 text-left transition-colors duration-150 hover:bg-muted/50", d === today && "text-primary")} data-testid={`cal-week-day-${i}`}>
-                  <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t(WEEKDAYS[i])}</p>
-                  <p className="font-mono-num text-lg font-semibold">{d.slice(8)}</p>
+                <button key={d} onClick={() => { setDate(d); setView("day"); }} className={cn("border-l border-border/70 px-3 py-3 text-left transition-colors duration-150 hover:bg-muted/50", d === today && "bg-primary/[0.06] text-primary")} data-testid={`cal-week-day-${i}`}>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t(WEEKDAYS[i])}</p>
+                  <p className={cn("mt-0.5 inline-flex size-8 items-center justify-center rounded-full font-mono-num text-base font-semibold", d === today && "bg-primary text-primary-foreground")}>{d.slice(8)}</p>
                 </button>
               ))}
             </div>
@@ -115,8 +115,8 @@ export default function Calendar() {
               <div className="relative">
                 {hours.map((h, i) => <span key={h} className="absolute right-2 -translate-y-1/2 font-mono-num text-[11px] text-muted-foreground" style={{ top: i * HOUR_PX + (i === 0 ? 8 : 0) }}>{`${String(h / 60).padStart(2, "0")}:00`}</span>)}
               </div>
-              <div className="pointer-events-none absolute inset-0 left-16">
-                {hours.map((h, i) => <div key={h} className="absolute inset-x-0 border-t border-dashed border-border/70" style={{ top: i * HOUR_PX }} />)}
+              <div className="pointer-events-none absolute inset-0 left-16 border-t border-border/50">
+                {hours.map((h, i) => <div key={h} className="absolute inset-x-0 border-t border-dashed border-border/80" style={{ top: i * HOUR_PX }} />)}
               </div>
               {view === "day"
                 ? active.map((s) => (
