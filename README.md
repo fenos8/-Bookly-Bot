@@ -40,6 +40,29 @@ The backend also exposes API modules for authentication, business settings, serv
 - **Database:** MongoDB.
 - **Tooling:** npm, TypeScript, Oxlint, pytest, Git.
 
+## Architecture
+
+The browser application owns the interactive workspace UI. It communicates with the FastAPI backend through the `/api` routes; the API validates requests, applies session and business-scope checks, and reads or writes the MongoDB workspace data.
+
+```mermaid
+flowchart LR
+    U[Browser] --> F[React + TypeScript]
+    F -->|HTTP / JSON| A[FastAPI]
+    A --> V[Pydantic validation]
+    A --> S[Session and workspace access]
+    V --> D[(MongoDB)]
+    S --> D
+    D --> A
+    A --> F
+```
+
+### Engineering highlights
+
+- **Workspace isolation:** business-owned records are scoped to the authenticated workspace.
+- **Booking workflow:** availability and booking rules are handled by the API rather than being only visual frontend state.
+- **Reusable frontend:** shared components, typed API models, route-level pages, and query-based server state.
+- **Demo-first boundaries:** seeded workspaces make the dashboard and calendar easy to explore without connecting real customer channels or payment providers.
+
 ## Run locally
 
 ### Requirements
