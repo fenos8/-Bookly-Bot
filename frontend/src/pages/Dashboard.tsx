@@ -14,12 +14,12 @@ import type { Booking, Dashboard as D } from "@/lib/types";
 
 function Kpi({ icon: Icon, label, value, sub, testId, accent }: { icon: typeof CalendarCheck2; label: string; value: string; sub?: string; testId: string; accent?: boolean }) {
   return (
-    <div className={`rounded-xl border p-4 bb-fade-up ${accent ? "bg-primary text-primary-foreground" : "bg-card"}`} data-testid={testId}>
+    <div className={`rounded-2xl border border-border/80 p-5 shadow-[0_14px_36px_-32px_rgba(32,49,38,.42)] bb-fade-up ${accent ? "bg-primary text-primary-foreground" : "bg-card"}`} data-testid={testId}>
       <div className="flex items-center justify-between">
         <p className={`text-xs font-medium ${accent ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{label}</p>
         <Icon className="size-4 opacity-70" />
       </div>
-      <p className="mt-3 font-mono-num text-2xl font-semibold tracking-tight md:text-3xl" data-testid={`${testId}-value`}>{value}</p>
+      <p className="mt-3 font-mono-num text-[1.8rem] font-semibold tracking-[-0.045em] md:text-3xl" data-testid={`${testId}-value`}>{value}</p>
       {sub && <p className={`mt-1 text-xs ${accent ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{sub}</p>}
     </div>
   );
