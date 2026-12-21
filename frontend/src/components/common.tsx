@@ -119,7 +119,7 @@ export function LangToggle() {
   return (
     <div className="flex rounded-lg border p-0.5 text-xs font-semibold" data-testid="lang-toggle">
       {(["ru", "en"] as const).map((l) => (
-        <button key={l} onClick={() => setLang(l)} data-testid={`lang-${l}-button`}
+        <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} data-testid={`lang-${l}-button`}
           className={cn("rounded-md px-2 py-1 uppercase transition-colors duration-150",
             lang === l ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
           {l}
