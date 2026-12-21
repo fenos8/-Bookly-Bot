@@ -50,7 +50,7 @@ export default function Bookings() {
           <EmptyState title={t("empty_title")} testId="bookings-empty" />
         ) : (
           <>
-            <div className="mb-3 flex items-center justify-between"><p className="text-xs font-medium text-muted-foreground" data-testid="bookings-count">{t("total")}: <span className="font-mono-num font-semibold text-foreground">{rows.length}</span></p><span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("nav_bookings")}</span></div>
+            <div className="mb-3 flex items-center"><p className="text-xs font-medium text-muted-foreground" data-testid="bookings-count">{t("total")}: <span className="font-mono-num font-semibold text-foreground">{rows.length}</span></p></div>
             <div className="overflow-x-auto rounded-xl border border-border/70"><Table data-testid="bookings-table">
               <TableHeader>
                 <TableRow>
