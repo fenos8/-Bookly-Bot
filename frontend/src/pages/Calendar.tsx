@@ -111,7 +111,7 @@ export default function Calendar() {
                 </button>
               ))}
             </div>
-            <div className={cn("relative grid", q.isLoading && "animate-pulse")} style={{ gridTemplateColumns: `64px repeat(${columns}, minmax(150px, 1fr))`, height }}>
+            <div className={cn("relative grid", q.isLoading && "animate-pulse")} style={{ gridTemplateColumns: `64px repeat(${columns}, minmax(164px, 1fr))`, height }}>
               <div className="relative">
                 {hours.map((h, i) => <span key={h} className="absolute right-2 -translate-y-1/2 font-mono-num text-[11px] text-muted-foreground" style={{ top: i * HOUR_PX + (i === 0 ? 8 : 0) }}>{`${String(h / 60).padStart(2, "0")}:00`}</span>)}
               </div>
