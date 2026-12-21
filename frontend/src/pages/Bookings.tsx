@@ -32,15 +32,15 @@ export default function Bookings() {
       </PageHeader>
       <Panel>
         <div className="mb-5 grid gap-2.5 rounded-xl border border-border/70 bg-muted/20 p-3 sm:grid-cols-2 xl:grid-cols-5">
-          <Input placeholder={t("search")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} data-testid="bookings-search-input" />
-          <Input type="date" value={f.date_from} onChange={(e) => setF({ ...f, date_from: e.target.value })} data-testid="bookings-from-input" />
-          <Input type="date" value={f.date_to} onChange={(e) => setF({ ...f, date_to: e.target.value })} data-testid="bookings-to-input" />
-          <select className={nativeSelect} value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })} data-testid="bookings-status-filter">
+          <Input aria-label={t("search")} placeholder={t("search")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} data-testid="bookings-search-input" />
+          <Input aria-label={t("date_from")} type="date" value={f.date_from} onChange={(e) => setF({ ...f, date_from: e.target.value })} data-testid="bookings-from-input" />
+          <Input aria-label={t("date_to")} type="date" value={f.date_to} onChange={(e) => setF({ ...f, date_to: e.target.value })} data-testid="bookings-to-input" />
+          <select aria-label={t("status")} className={nativeSelect} value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })} data-testid="bookings-status-filter">
             <option value="">{t("status")}: {t("all")}</option>
             {STATUSES.map((s) => <option key={s} value={s}>{t(`st_${s}`)}</option>)}
           </select>
           {isOwner && (
-            <select className={nativeSelect} value={f.staff_id} onChange={(e) => setF({ ...f, staff_id: e.target.value })} data-testid="bookings-staff-filter">
+            <select aria-label={t("specialist")} className={nativeSelect} value={f.staff_id} onChange={(e) => setF({ ...f, staff_id: e.target.value })} data-testid="bookings-staff-filter">
               <option value="">{t("specialist")}: {t("all")}</option>
               {(staff.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
