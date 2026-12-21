@@ -72,6 +72,23 @@ export default function Landing() {
           </div>
         ))}
       </section>
+      <section className="relative mx-auto max-w-6xl px-5 pb-10">
+        <div className="overflow-hidden rounded-[1.75rem] border border-border/80 bg-card px-6 py-8 shadow-[0_24px_70px_-52px_rgba(32,49,38,.5)] sm:px-10 sm:py-11">
+          <div className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-primary/10 blur-3xl" />
+          <div className="relative grid items-end gap-6 md:grid-cols-[1fr_auto]">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">{t("portfolio_eyebrow")}</p>
+              <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">{t("portfolio_title")}</h2>
+              <p className="max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">{t("portfolio_sub")}</p>
+            </div>
+            <Link to="/login" className={cn(buttonVariants({ size: "lg" }), "shrink-0")} data-testid="landing-final-demo-link">{t("cta_demo")}</Link>
+          </div>
+        </div>
+      </section>
+      <footer className="relative mx-auto flex max-w-6xl flex-col gap-2 px-5 pb-8 pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <span className="font-heading text-sm font-bold tracking-tight text-foreground">Bookly</span>
+        <span>{t("portfolio_footer")}</span>
+      </footer>
     </div>
   );
 }
