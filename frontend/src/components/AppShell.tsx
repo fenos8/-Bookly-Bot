@@ -97,7 +97,7 @@ export default function AppShell() {
       </aside>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-[280px] bg-sidebar p-4">
-          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <SheetTitle className="sr-only">{t("menu")}</SheetTitle>
           <div className="flex h-full flex-col justify-between gap-6 pt-2">
             <div className="space-y-8"><Logo /><SideNav onNavigate={() => setOpen(false)} /></div>
             {userBlock}
@@ -106,7 +106,7 @@ export default function AppShell() {
       </Sheet>
       <div className="lg:pl-[272px]">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border/80 bg-background/85 px-4 backdrop-blur-xl md:px-8">
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} data-testid="mobile-menu-button">
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} aria-label={t("menu")} data-testid="mobile-menu-button">
             <Menu className="size-5" />
           </Button>
           <div className="flex min-w-0 items-center gap-2">
