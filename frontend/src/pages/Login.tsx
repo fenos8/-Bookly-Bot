@@ -82,7 +82,7 @@ export function Register() {
   const [f, setF] = useState({ business_name: "", business_type: "beauty_salon", name: "", email: "", password: "", currency: "USD", language: lang as Lang });
   const reg = useMutation({
     mutationFn: () => apiPost<UserOut>("/auth/register", f),
-    onSuccess: () => { beginSession(); nav("/app/settings"); },
+    onSuccess: () => { beginSession(); nav("/app"); },
   });
   const types = ["barbershop", "beauty_salon", "clinic", "spa", "fitness", "tutoring", "auto_service", "other"];
   return (
