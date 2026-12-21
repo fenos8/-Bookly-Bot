@@ -1,3 +1,5 @@
+import os
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from lib.auth import (Principal, current_principal, end_session, hash_password, require_owner,
@@ -37,6 +39,23 @@ async def login(body: LoginIn, request: Request, response: Response):
     user = await db.users.find_one({"email": body.email.lower()}, {"_id": 0})
     if not user or not verify_password(body.password, user["password_hash"]) or not user.get("active", True):
         raise HTTPException(401, "Invalid email or password")
+    await start_session(response, request, user["id"])
+    return _user_out(user)
+
+
+@router.post("/auth/demo-login", response_model=UserOut)
+async def demo_login(email: str, request: Request, response: Response):
+    # Passwordless access is limited to an explicitly enabled local demo.
+    if (os.getenv("APP_ENV") != "development"
+            or os.getenv("BOOKLY_DEMO_LOGIN_ENABLED", "").lower() != "true"):
+        raise HTTPException(404, "Not found")
+    allowed = {"owner@luxe.demo", "alexey@luxe.demo", "owner@aura.demo"}
+    normalized = email.lower()
+    if normalized not in allowed:
+        raise HTTPException(401, "Demo account not available")
+    user = await db.users.find_one({"email": normalized}, {"_id": 0})
+    if not user or not user.get("active", True):
+        raise HTTPException(401, "Demo account not available")
     await start_session(response, request, user["id"])
     return _user_out(user)
 
