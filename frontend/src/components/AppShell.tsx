@@ -25,7 +25,7 @@ export function Logo({ compact }: { compact?: boolean }) {
       <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground shadow-sm">
         <Bot className="size-4.5" />
       </span>
-      {!compact && <span className="font-heading text-lg font-extrabold tracking-tight">Bookly<span className="text-primary">Bot</span></span>}
+      {!compact && <span className="font-heading text-lg font-extrabold tracking-tight">Bookly</span>}
     </Link>
   );
 }
