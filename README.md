@@ -123,14 +123,14 @@ Open `http://localhost:3000`. Vite proxies `/api/*` requests to the local backen
 
 ### 3. Optional demo data
 
-The seed script reads `BOOKLY_DEMO_PASSWORD` from `backend/.env`. Set a local-only demo password before running it:
+The seed script reads `BOOKLY_DEMO_PASSWORD` from `backend/.env`. Set a local-only demo password before running it. **Only run the seed against your disposable local demo database:** it replaces the records belonging to the two seeded demo workspaces (`demo-luxe` and `demo-aura`), including their users, services, staff, clients, bookings, and notifications. It does not seed a blank production database.
 
 ```powershell
 Set-Location backend
 .\.venv\Scripts\python.exe seed.py
 ```
 
-Do not reuse a personal password. After seeding, the available demo sign-ins are:
+Do not reuse a personal password. If the demo accounts already exist in your local database, skip seeding and use the one-click sign-in buttons. After seeding, the available demo sign-ins are:
 
 | Account | Email | Access |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Do not reuse a personal password. After seeding, the available demo sign-ins are
 | Luxe Barbershop | `alexey@luxe.demo` | Staff |
 | Aura Beauty & Spa | `owner@aura.demo` | Owner |
 
-With `APP_ENV=development` and `BOOKLY_DEMO_LOGIN_ENABLED=true`, the login page also offers one-click passwordless access to these three seeded demo accounts. The endpoint stays disabled unless both local-demo settings are explicitly enabled. Ordinary email / password login remains available. The seed script is optional; a separate workspace can also be created through the registration page.
+With `APP_ENV=development` and `BOOKLY_DEMO_LOGIN_ENABLED=true`, the login page offers one-click passwordless access to these three seeded demo accounts. The endpoint stays disabled unless both local-demo settings are explicitly enabled, and it only accepts the three allowlisted demo emails. Ordinary email / password login remains available. The seed script is optional; a separate workspace can also be created through the registration page.
 
 ## Verification snapshot
 
@@ -167,12 +167,23 @@ npm run lint
 
 ## Portfolio presentation
 
+### Suggested 3-minute walkthrough
+
 When presenting the project, use a short walkthrough:
 1. Start on the landing page to explain the product and its audience.
 2. Run the optional seed script, then use the one-click demo sign-in for `owner@luxe.demo` (or `owner@aura.demo`). Open the dashboard to show populated analytics.
 3. Open the calendar to show how bookings are organized by specialist.
 4. Explain the React / TypeScript frontend, FastAPI API, session authentication, and MongoDB data model.
-5. Be explicit that Telegram delivery is simulated and that the repository is a portfolio demo, not a production booking service.
+5. Create a booking or open an existing one from the bookings page to demonstrate the main workflow.
+6. Be explicit that Telegram delivery is simulated and that the repository is a portfolio demo, not a production booking service.
+
+### What this project demonstrates
+
+- Building a multi-page React application with reusable components and responsive layouts.
+- Connecting typed frontend flows to a FastAPI backend and persistent MongoDB data.
+- Implementing cookie-based sessions and workspace-scoped access to business records.
+- Modeling a practical domain workflow: services, staff availability, clients, bookings, and dashboard summaries.
+- Communicating scope honestly by separating implemented demo behavior from integrations that are simulated or out of scope.
 
 For a polished portfolio entry, add current screenshots of the landing page, dashboard, and calendar to a `docs/screenshots/` folder and embed them here once captured.
 
