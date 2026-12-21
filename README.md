@@ -67,7 +67,7 @@ flowchart LR
 
 ### Requirements
 
-- Node.js compatible with Vite 8.
+- Node.js 20.19+ or 22.12+ (required by Vite 8).
 - npm.
 - Python 3.13 recommended.
 - Local MongoDB Community Server or another MongoDB instance.
@@ -90,7 +90,7 @@ APP_TZ=UTC
 BOOKLY_DEMO_PASSWORD=replace-with-a-local-demo-password
 ```
 
-Create the environment and install dependencies:
+Set `BOOKLY_DEMO_PASSWORD` to a password you choose for this local demo. The seed script uses it for all seeded accounts; no shared password is stored in the repository. Create the environment and install dependencies:
 
 ```powershell
 py -3.13 -m venv backend/.venv
@@ -128,7 +128,15 @@ Set-Location backend
 .\.venv\Scripts\python.exe seed.py
 ```
 
-Do not reuse a personal password. The seed script is optional; a workspace can also be created through the registration page.
+Do not reuse a personal password. After seeding, the available demo sign-ins are:
+
+| Account | Email | Access |
+| --- | --- | --- |
+| Luxe Barbershop | `owner@luxe.demo` | Owner |
+| Luxe Barbershop | `alexey@luxe.demo` | Staff |
+| Aura Beauty & Spa | `owner@aura.demo` | Owner |
+
+Use the local `BOOKLY_DEMO_PASSWORD` value for these accounts. The seed script is optional; a separate workspace can also be created through the registration page.
 
 ## Verification snapshot
 
@@ -159,7 +167,7 @@ npm run lint
 
 When presenting the project, use a short walkthrough:
 1. Start on the landing page to explain the product and its audience.
-2. Sign in with a seeded demo workspace and open the dashboard to show the populated analytics.
+2. Run the optional seed script, then sign in with `owner@luxe.demo` (or `owner@aura.demo`) and the local demo password. Open the dashboard to show populated analytics.
 3. Open the calendar to show how bookings are organized by specialist.
 4. Explain the React / TypeScript frontend, FastAPI API, session authentication, and MongoDB data model.
 5. Be explicit that Telegram delivery is simulated and that the repository is a portfolio demo, not a production booking service.
