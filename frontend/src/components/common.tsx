@@ -13,7 +13,7 @@ export function PageHeader({ title, sub, children }: { title: string; sub?: stri
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between bb-fade-up">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl" data-testid="page-title">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-[-0.04em] md:text-3xl" data-testid="page-title">{title}</h1>
         {sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
@@ -23,7 +23,7 @@ export function PageHeader({ title, sub, children }: { title: string; sub?: stri
 
 export function Panel({ title, action, children, className }: { title?: string; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-xl border bg-card p-4 md:p-5 bb-fade-up", className)}>
+    <section className={cn("rounded-2xl border border-border/80 bg-card p-5 shadow-[0_14px_36px_-32px_rgba(32,49,38,.42)] md:p-6 bb-fade-up", className)}>
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-2">
           {title && <h3 className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">{title}</h3>}
