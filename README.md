@@ -1,6 +1,6 @@
-# Bookly Bot
+# Bookly
 
-**Bookly Bot** is a portfolio project for appointment management: a web dashboard for a small service business, backed by a Python API and MongoDB. It demonstrates a full-stack workflow across authentication, business data, bookings, calendar views, and reporting.
+**Bookly** is a portfolio project for appointment management: a web dashboard for a small service business, backed by a Python API and MongoDB. It demonstrates a full-stack workflow across authentication, business data, bookings, calendar views, and reporting.
 
 > **Project status:** development / portfolio demo. The core local flows have been exercised, but this is not presented as a production-ready booking service. Telegram delivery is simulated; real Bot API delivery and production operations are outside the current demo scope.
 
@@ -134,9 +134,12 @@ npm run lint
 
 ## Portfolio presentation
 
-When presenting the project, focus on:
-1. The business workflow from workspace creation to booking management.
-2. The React / TypeScript frontend and its calendar and dashboard UI.
-3. The FastAPI API, session authentication, and MongoDB data model.
-4. The distinction between implemented demo functionality and integrations intentionally left simulated.
+When presenting the project, use a short walkthrough:
+1. Start on the landing page to explain the product and its audience.
+2. Sign in with a seeded demo workspace and open the dashboard to show the populated analytics.
+3. Open the calendar to show how bookings are organized by specialist.
+4. Explain the React / TypeScript frontend, FastAPI API, session authentication, and MongoDB data model.
+5. Be explicit that Telegram delivery is simulated and that the repository is a portfolio demo, not a production booking service.
+
+For a polished portfolio entry, add current screenshots of the landing page, dashboard, and calendar to a `docs/screenshots/` folder and embed them here once captured.
 
