@@ -22,7 +22,7 @@ const en = {
   feat_bot: "Booking flow simulator", feat_bot_d: "Explore a Telegram-style service → specialist → time conversation.",
   feat_rules: "Smart rules", feat_rules_d: "Working hours, breaks, notice, horizon and cancellation policy. No double bookings.",
   feat_rem: "Reminder workflow", feat_rem_d: "Preview confirmation and scheduled reminder states in the demo.",
-  feat_stats: "Revenue analytics", feat_stats_d: "Bookings, revenue, staff load and CSV reports.",
+  feat_stats: "Revenue analytics", feat_stats_d: "Bookings, revenue, service performance and status overview.",
   for_any: "For barbershops, salons, clinics, studios, tutors and more",
   portfolio_eyebrow: "FULL-STACK PORTFOLIO DEMO", portfolio_title: "A calmer way to run your schedule", portfolio_sub: "Explore a seeded workspace with a live dashboard, specialist calendar and booking management.", portfolio_footer: "Built with React, TypeScript, FastAPI and MongoDB.",
   // common
@@ -111,7 +111,7 @@ const ru: Record<DictKey, string> = {
   feat_bot: "Симулятор записи", feat_bot_d: "Демонстрация диалога в стиле Telegram: услуга → специалист → время.",
   feat_rules: "Умные правила", feat_rules_d: "Часы работы, перерывы, минимальное время, горизонт и политика отмены. Без двойных записей.",
   feat_rem: "Сценарии напоминаний", feat_rem_d: "Демонстрация подтверждений и запланированных напоминаний.",
-  feat_stats: "Аналитика выручки", feat_stats_d: "Записи, выручка, загрузка мастеров и отчёты в CSV.",
+  feat_stats: "Аналитика выручки", feat_stats_d: "Записи, выручка, популярность услуг и распределение статусов.",
   for_any: "Для барбершопов, салонов, клиник, студий, репетиторов и не только",
   portfolio_eyebrow: "FULL-STACK ДЕМО-ПРОЕКТ", portfolio_title: "Понятное расписание без лишней суеты", portfolio_sub: "Изучите демонстрационное пространство с обзором, календарём специалистов и управлением записями.", portfolio_footer: "Создано на React, TypeScript, FastAPI и MongoDB.",
   save: "Сохранить", cancel: "Отмена", delete: "Удалить", edit: "Изменить", add: "Добавить", create: "Создать", search: "Поиск…",
