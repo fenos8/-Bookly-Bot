@@ -41,8 +41,8 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
         {NAV.map((n) => (
           <NavLink key={n.to} to={n.to} end={n.to === "/app"} onClick={onNavigate} data-testid={`nav-${n.to.split("/").pop()}`}
             className={({ isActive }) => cn(
-              "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors duration-150",
-              isActive ? "bg-sidebar-accent font-semibold text-foreground before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:rounded-full before:bg-primary"
+              "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors duration-150",
+              isActive ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground shadow-sm before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-primary"
                 : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground")}>
             <n.icon className="size-4" />
             {t(n.key)}
@@ -88,7 +88,7 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] flex-col justify-between border-r bg-sidebar p-4 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[272px] flex-col justify-between border-r border-sidebar-border/80 bg-sidebar p-5 lg:flex">
         <div className="space-y-8">
           <div className="px-1 pt-1"><Logo /></div>
           <SideNav />
@@ -104,8 +104,8 @@ export default function AppShell() {
           </div>
         </SheetContent>
       </Sheet>
-      <div className="lg:pl-[260px]">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-md md:px-8">
+      <div className="lg:pl-[272px]">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border/80 bg-background/85 px-4 backdrop-blur-xl md:px-8">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)} data-testid="mobile-menu-button">
             <Menu className="size-5" />
           </Button>
@@ -119,7 +119,7 @@ export default function AppShell() {
             <ThemeToggle />
           </div>
         </header>
-        <main className="mx-auto max-w-7xl space-y-6 p-4 md:p-8" key={loc.pathname}>
+        <main className="mx-auto max-w-[1440px] space-y-7 p-4 md:p-8" key={loc.pathname}>
           <Outlet />
         </main>
       </div>
