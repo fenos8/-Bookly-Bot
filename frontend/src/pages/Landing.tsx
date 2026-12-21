@@ -30,7 +30,7 @@ function PhonePreview() {
         </div>
         <div className="ml-auto max-w-[70%] rounded-2xl rounded-tr-sm bg-[var(--tg-user)] px-3 py-2 shadow-sm">16:00</div>
         <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[var(--tg-bot)] px-3 py-2 shadow-sm">
-          {ru ? "🎉 Готово! Вы записаны на 14.06 в 16:00. Напомним за 24 и за 2 часа." : "🎉 Done! You're booked for 14.06 at 16:00. We'll remind you 24h and 2h before."}
+          {ru ? "🎉 Демо-запись создана. Подтверждение и напоминания показаны в симуляторе." : "🎉 Demo booking created. Confirmation and reminders appear in the simulator."}
         </div>
       </div>
     </div>
@@ -81,7 +81,7 @@ export default function Landing() {
               <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">{t("portfolio_title")}</h2>
               <p className="max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">{t("portfolio_sub")}</p>
             </div>
-            <Link to="/login" className={cn(buttonVariants({ size: "lg" }), "shrink-0")} data-testid="landing-final-demo-link">{t("cta_demo")}</Link>
+            <Link to="/login" className={cn(buttonVariants({ size: "lg" }), "shrink-0")} data-testid="landing-final-demo-link">{t("cta_start")}</Link>
           </div>
         </div>
       </section>
