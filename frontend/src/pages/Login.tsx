@@ -20,6 +20,7 @@ const DEMO = [
 ];
 
 export function AuthLayout({ title, sub, children }: { title: string; sub: string; children: ReactNode }) {
+  const { t } = useT();
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="flex flex-col p-6 md:p-10">
@@ -32,7 +33,7 @@ export function AuthLayout({ title, sub, children }: { title: string; sub: strin
       <div className="relative hidden overflow-hidden lg:block">
         <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400" alt="" className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-        <p className="absolute bottom-10 left-10 right-10 font-heading text-3xl font-bold leading-tight text-white">Bookly Bot — Telegram + Admin</p>
+        <p className="absolute bottom-10 left-10 right-10 font-heading text-3xl font-bold leading-tight text-white">{t("app_tagline")}</p>
       </div>
     </div>
   );
@@ -60,7 +61,7 @@ export default function Login() {
       </form>
       <div className="rounded-xl border bg-card p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">{t("demo_accounts")}</p>
-        <p className="mb-3 mt-1 text-xs text-muted-foreground">Select an account to fill its email, then enter the demo password configured by the administrator.</p>
+        <p className="mb-3 mt-1 text-xs text-muted-foreground">{t("demo_account_hint")}</p>
         <div className="space-y-1.5">
           {DEMO.map((d) => (
             <button key={d.email} type="button" onClick={() => setEmail(d.email)} data-testid={`demo-fill-${d.email.split("@")[0]}-${d.email.split("@")[1].split(".")[0]}`}
