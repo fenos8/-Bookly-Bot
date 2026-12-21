@@ -41,7 +41,7 @@ export default function Dashboard() {
       </PageHeader>
       {q.isError ? <Panel><ErrorState onRetry={() => q.refetch()} /></Panel> : (
         <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-5">
             {!d ? Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-28 animate-pulse rounded-xl bg-muted" />) : (
               <>
                 <Kpi accent icon={CalendarCheck2} label={t("kpi_today")} value={String(d.today_bookings)} sub={`${m(d.today_expected)} ${t("kpi_expected")}`} testId="kpi-today" />
