@@ -88,8 +88,8 @@ export default function Dashboard() {
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-medium">{b.client_name}</p>
                           <p className="truncate text-xs text-muted-foreground">{b.service_name} · {b.staff_name}</p>
+                          <div className="mt-1"><StatusBadge status={b.status} /></div>
                         </div>
-                        <div className="max-w-[76px] shrink-0 [&>span]:whitespace-normal [&>span]:text-center [&>span]:text-[10px] [&>span]:leading-tight"><StatusBadge status={b.status} /></div>
                       </button>
                     </li>
                   ))}
