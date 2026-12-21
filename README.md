@@ -87,6 +87,8 @@ MONGO_URL=mongodb://127.0.0.1:27017
 DB_NAME=bookly_demo
 CORS_ORIGINS=http://localhost:3000
 APP_TZ=UTC
+APP_ENV=development
+BOOKLY_DEMO_LOGIN_ENABLED=true
 BOOKLY_DEMO_PASSWORD=replace-with-a-local-demo-password
 ```
 
@@ -136,7 +138,7 @@ Do not reuse a personal password. After seeding, the available demo sign-ins are
 | Luxe Barbershop | `alexey@luxe.demo` | Staff |
 | Aura Beauty & Spa | `owner@aura.demo` | Owner |
 
-Use the local `BOOKLY_DEMO_PASSWORD` value for these accounts. The seed script is optional; a separate workspace can also be created through the registration page.
+With `APP_ENV=development` and `BOOKLY_DEMO_LOGIN_ENABLED=true`, the login page also offers one-click passwordless access to these three seeded demo accounts. The endpoint stays disabled unless both local-demo settings are explicitly enabled. Ordinary email / password login remains available. The seed script is optional; a separate workspace can also be created through the registration page.
 
 ## Verification snapshot
 
@@ -167,7 +169,7 @@ npm run lint
 
 When presenting the project, use a short walkthrough:
 1. Start on the landing page to explain the product and its audience.
-2. Run the optional seed script, then sign in with `owner@luxe.demo` (or `owner@aura.demo`) and the local demo password. Open the dashboard to show populated analytics.
+2. Run the optional seed script, then use the one-click demo sign-in for `owner@luxe.demo` (or `owner@aura.demo`). Open the dashboard to show populated analytics.
 3. Open the calendar to show how bookings are organized by specialist.
 4. Explain the React / TypeScript frontend, FastAPI API, session authentication, and MongoDB data model.
 5. Be explicit that Telegram delivery is simulated and that the repository is a portfolio demo, not a production booking service.
