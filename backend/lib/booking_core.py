@@ -164,21 +164,25 @@ async def reschedule_booking(business: dict, booking: dict, *, staff_id, day, ti
     return booking
 
 
+STATUS_TRANSITIONS = {
+    "pending": frozenset({"confirmed", "completed", "no_show", "cancelled"}),
+    "confirmed": frozenset({"completed", "no_show", "cancelled"}),
+    "completed": frozenset(),
+    "cancelled": frozenset(),
+    "no_show": frozenset(),
+}
+
+
+def validate_status_transition(current: str, target: str) -> None:
+    """Raise HTTP 409 for an invalid booking state transition; repeated updates are idempotent."""
+    if target != current and target not in STATUS_TRANSITIONS.get(current, frozenset()):
+        raise HTTPException(409, f"Cannot change booking status from {current} to {target}")
+
+
 async def set_status(business: dict, booking: dict, status: str) -> dict:
-    # Keep API rules aligned with the UI: closed bookings cannot be reopened,
-    # and confirmed bookings cannot be moved back to pending.
-    allowed = {
-        "pending": {"confirmed", "completed", "no_show", "cancelled"},
-        "confirmed": {"completed", "no_show", "cancelled"},
-        "completed": set(),
-        "cancelled": set(),
-        "no_show": set(),
-    }
-    current = booking["status"]
-    if status == current:
+    validate_status_transition(booking["status"], status)
+    if status == booking["status"]:
         return booking
-    if status not in allowed.get(current, set()):
-        raise HTTPException(409, f"Cannot change booking status from {current} to {status}")
     R = repo(business["id"])
     await R.bookings.update_one({"id": booking["id"]}, {"$set": {"status": status}})
     if status in ("cancelled", "no_show", "completed"):
