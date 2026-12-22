@@ -38,7 +38,7 @@ The backend also exposes API modules for authentication, business settings, serv
 - **Frontend:** React 19, TypeScript, Vite 8, React Router, TanStack Query, Tailwind CSS 4, Recharts, Motion.
 - **Backend:** Python, FastAPI, Pydantic 2, Motor / PyMongo.
 - **Database:** MongoDB.
-- **Tooling:** npm, TypeScript, Oxlint, pytest, Git.
+- **Tooling:** npm, TypeScript, Oxlint, Git.
 
 ## Architecture
 
@@ -151,7 +151,7 @@ The following checks have been completed locally during development:
 - Registration, login, and authenticated profile retrieval.
 - Service create, list, update, and delete operations against the isolated local demo database.
 
-This is a manual development snapshot, not a claim that a complete automated or end-to-end test suite exists. Run the frontend checks with:
+This is a manual development snapshot. The repository currently has test-runner scaffolding but no maintained automated end-to-end test suite, so these checks should not be described as full test coverage. Run the frontend checks with:
 
 ```powershell
 Set-Location frontend
