@@ -1,5 +1,5 @@
-"""Cookie-session auth: bcrypt password hashes, opaque random session tokens (only their
-sha256 is stored), principal re-read from the DB on every request (role changes apply now)."""
+"""Cookie-session auth: bcrypt_sha256 password hashes (with legacy bcrypt verification),
+opaque random session tokens (only their sha256 is stored), and per-request principal lookup."""
 import hashlib
 import secrets
 from dataclasses import dataclass
@@ -14,7 +14,7 @@ from models.schemas import utcnow
 
 COOKIE = "bookly_session"
 SESSION_DAYS = 14
-pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd = CryptContext(schemes=["bcrypt_sha256", "bcrypt"], deprecated="auto")
 
 
 def hash_password(p: str) -> str:
