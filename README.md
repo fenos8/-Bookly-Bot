@@ -190,11 +190,20 @@ When presenting the project, use a short walkthrough:
 
 ### Screenshots
 
-Add genuine screenshots from the running local application to `docs/screenshots/` and embed them here once captured:
+The following screenshots were captured from the running application.
 
-- `landing.png` — landing page.
-- `dashboard.png` — dashboard with populated demo data.
-- `calendar.png` — calendar with appointments visible.
-- `bookings.png` — bookings list and filters.
+**Landing page**
 
-Do not use mockups or generated images as substitutes for screenshots of the working application.
+![Bookly landing page](docs/screenshots/landing.png)
+
+**Bookings**
+
+![Bookly bookings](docs/screenshots/bookings.png)
+
+**Calendar**
+
+![Bookly calendar](docs/screenshots/calendar.png)
+
+**Dashboard overview**
+
+![Bookly dashboard](docs/screenshots/dashboard.png)
