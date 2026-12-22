@@ -1,5 +1,7 @@
 # Bookly
 
+[![Portfolio checks](https://github.com/fenos8/-Bookly-Bot/actions/workflows/portfolio-checks.yml/badge.svg?branch=portfolio%2Fpresentation-pass)](https://github.com/fenos8/-Bookly-Bot/actions/workflows/portfolio-checks.yml?query=branch%3Aportfolio%2Fpresentation-pass)
+
 **Bookly** is a portfolio project for appointment management: a web dashboard for a small service business, backed by a Python API and MongoDB. It demonstrates a full-stack workflow across authentication, business data, bookings, calendar views, and reporting.
 
 > **Project status:** development / portfolio demo. The core local flows have been exercised, but this is not presented as a production-ready booking service. Telegram delivery is simulated; real Bot API delivery and production operations are outside the current demo scope.
