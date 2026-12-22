@@ -165,6 +165,20 @@ async def reschedule_booking(business: dict, booking: dict, *, staff_id, day, ti
 
 
 async def set_status(business: dict, booking: dict, status: str) -> dict:
+    # Keep API rules aligned with the UI: closed bookings cannot be reopened,
+    # and confirmed bookings cannot be moved back to pending.
+    allowed = {
+        "pending": {"confirmed", "completed", "no_show", "cancelled"},
+        "confirmed": {"completed", "no_show", "cancelled"},
+        "completed": set(),
+        "cancelled": set(),
+        "no_show": set(),
+    }
+    current = booking["status"]
+    if status == current:
+        return booking
+    if status not in allowed.get(current, set()):
+        raise HTTPException(409, f"Cannot change booking status from {current} to {status}")
     R = repo(business["id"])
     await R.bookings.update_one({"id": booking["id"]}, {"$set": {"status": status}})
     if status in ("cancelled", "no_show", "completed"):
