@@ -87,13 +87,22 @@ Bookly is a demonstration project, not a live service for real customer bookings
 - Real payment processing is not included.
 - Production deployment, monitoring, and operational hardening are outside the current portfolio scope.
 
-## Screenshots to add
+## Screenshots
 
-Capture screenshots from the running local application and save the original images in `docs/screenshots/`. Use these filenames so they can be embedded consistently in the README:
+These screenshots show the actual application UI captured from the local running build.
 
-- `landing.png` — landing page, full desktop viewport.
-- `dashboard.png` — dashboard with populated demo data.
-- `calendar.png` — calendar with appointments visible.
-- `bookings.png` — bookings list and its filters.
+### Landing page
 
-Only add genuine screenshots from the running application. Avoid including passwords, personal information, browser developer tools, or private environment values.
+![Bookly landing page](screenshots/landing.png)
+
+### Bookings
+
+![Bookly bookings](screenshots/bookings.png)
+
+### Calendar
+
+![Bookly calendar](screenshots/calendar.png)
+
+### Dashboard overview
+
+![Bookly dashboard](screenshots/dashboard.png)
