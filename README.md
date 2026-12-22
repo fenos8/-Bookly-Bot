@@ -38,7 +38,7 @@ The backend also exposes API modules for authentication, business settings, serv
 - **Frontend:** React 19, TypeScript, Vite 8, React Router, TanStack Query, Tailwind CSS 4, Recharts, Motion.
 - **Backend:** Python, FastAPI, Pydantic 2, Motor / PyMongo.
 - **Database:** MongoDB.
-- **Tooling:** npm, TypeScript, Oxlint, Git.
+- **Tooling:** npm, TypeScript, Oxlint, pytest, GitHub Actions.
 
 ## Architecture
 
@@ -59,7 +59,7 @@ flowchart LR
 ### Engineering highlights
 
 - **Workspace isolation:** business-owned records are scoped to the authenticated workspace.
-- **Booking workflow:** availability and booking rules are handled by the API rather than being only visual frontend state.
+- **Booking workflow:** availability and booking rules are handled by the API rather than being only visual frontend state; booking status changes follow explicit, tested transition rules.
 - **Reusable frontend:** shared components, typed API models, route-level pages, and query-based server state.
 - **Demo-first boundaries:** seeded workspaces make the dashboard and calendar easy to explore without connecting real customer channels or payment providers.
 
@@ -151,7 +151,7 @@ The following checks have been completed locally during development:
 - Registration, login, and authenticated profile retrieval.
 - Service create, list, update, and delete operations against the isolated local demo database.
 
-This is a manual development snapshot. The repository currently has test-runner scaffolding but no maintained automated end-to-end test suite, so these checks should not be described as full test coverage. Run the frontend checks with:
+This is a manual development snapshot, not a claim of full end-to-end coverage. The portfolio branch now includes database-free backend unit tests for booking status transitions and a GitHub Actions workflow that runs those tests alongside frontend typecheck, build, and lint. The backend tests do not require a running MongoDB instance. Run the frontend checks with:
 
 ```powershell
 Set-Location frontend
@@ -159,6 +159,15 @@ npm run typecheck
 npm run build
 npm run lint
 ```
+
+Run the backend domain tests from the repository root:
+
+```powershell
+Set-Location backend
+.\.venv\Scripts\python.exe -m pytest -n 0 tests/test_domain_rules.py
+```
+
+The `-n 0` flag runs these isolated unit tests without the repository's default parallel test workers.
 
 ## Demo boundaries
 
