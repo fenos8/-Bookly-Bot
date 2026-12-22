@@ -55,7 +55,7 @@ flowchart LR
 | UI and data | Tailwind CSS 4, TanStack Query, Recharts, Motion |
 | Backend | Python, FastAPI, Pydantic 2 |
 | Persistence | MongoDB, Motor / PyMongo |
-| Quality tools | TypeScript, Oxlint, pytest, Git |
+| Quality tools | TypeScript, Oxlint, Git |
 
 ## Engineering focus
 
@@ -77,7 +77,7 @@ The development checks completed for the current portfolio branch include:
 - Local MongoDB connectivity.
 - Manual checks of registration, login, authenticated profile retrieval, and service CRUD against an isolated local demo database.
 
-These are development checks, not a claim of complete automated end-to-end coverage.
+These are development checks, not a claim of complete automated end-to-end coverage. The repository includes test-runner scaffolding, but no maintained automated end-to-end test suite is currently included.
 
 ## Scope and limitations
 
